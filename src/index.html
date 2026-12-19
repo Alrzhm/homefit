@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>برنامه تمرین خانگی با طناب</title>
+<meta name="claude:search" content="اپلیکیشن تمرین خانگی فارسی برای چهار روز در هفته فقط با طناب. شامل برنامه روزانه، چک‌لیست، انیمیشن حرکت‌ها، تایمر پخش خودکار کل جلسه، ثبت وزن و گزارش ماهانه. شبیه اپ‌های تمرین بدنی بدون وسیله.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تمرین">
+<style>@font-face{font-family:Vazirmatn;src:url(Vazirmatn.woff2);font-weight:100 900}</style>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16181d;--mut:#6b7280;--ac:#e8590c;--ok:#2f9e44;--ln:#e5e7eb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#1a1d24;--ink:#f1f3f6;--mut:#9aa3b2;--ac:#ff8a4c;--ok:#51cf66;--ln:#2a2f3a}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#1a1d24;--ink:#f1f3f6;--mut:#9aa3b2;--ac:#ff8a4c;--ok:#51cf66;--ln:#2a2f3a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;line-height:1.7;padding-bottom:80px}
+main{max-width:640px;margin:auto;padding:14px}
+h1{font-size:20px;margin:6px 0}h2{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px;margin:10px 0}
+.mut{color:var(--mut);font-size:13px}
+.chips{display:flex;gap:6px;overflow-x:auto}
+.chip,button{font:inherit;border:1px solid var(--ln);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer}
+.chip.on,button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+button.pri{width:100%;font-weight:700;padding:12px;font-size:16px}
+.ex{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}
+.ex:first-of-type{border-top:0}
+.ex input{width:22px;height:22px;accent-color:var(--ok)}
+.ex .t{flex:1;cursor:pointer}
+.fig{width:100%;max-width:300px;margin:auto;display:block;background:var(--bg);border-radius:12px}
+.fig svg{width:100%;height:auto;display:block}
+.fig path,.fig line{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.fig .b2{stroke:var(--mut)}.fig .g{stroke:var(--ln);stroke-width:2}.fig circle{fill:var(--ac)}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;border-radius:0;padding:12px}
+nav button.on{color:var(--ac);font-weight:700}
+input[type=number],input[type=month]{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);width:100%}
+.row{display:flex;gap:8px}
+.bar{height:8px;background:var(--ln);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+#pl{position:fixed;inset:0;background:var(--bg);z-index:9;display:none;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px 20px;text-align:center}
+#pl .big{font-size:84px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.work{color:var(--ac)}.rest{color:var(--ok)}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--ln);border-radius:20px;padding:0 10px;font-size:12px;margin:2px}
+svg.ch{width:100%;height:120px}svg.ch polyline{fill:none;stroke:var(--ac);stroke-width:2}
+body{background:radial-gradient(900px 420px at 50% -80px,color-mix(in srgb,var(--ac) 22%,transparent),transparent) fixed,var(--bg)}
+h1{background:linear-gradient(90deg,var(--ac),#ff3d6e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:22px;box-shadow:0 10px 30px #0000001f}
+button.pri{background:linear-gradient(135deg,#ff7a1a,#ff3d6e);border:0;box-shadow:0 10px 24px #ff4d3a44;transition:transform .15s}button.pri:active{transform:scale(.97)}
+.fig{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--ac) 14%,var(--bg)),var(--bg));border:1px solid var(--ln)}
+.mini{width:104px;flex:none;margin:0;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,#ff7a1a,#ff3d6e);border:0}
+.bar i{background:linear-gradient(90deg,#ff7a1a,#ff3d6e)}
+input[type=time]{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);width:100%}
+#pl>*{max-width:560px;margin-inline:auto}#pl .fig{max-width:min(420px,100%)}
+@media(min-width:860px){nav{inset:0 0 0 auto;width:190px;flex-direction:column;justify-content:flex-start;padding:24px 10px;border-top:0;border-left:1px solid var(--ln);gap:6px}
+nav button{flex:none;text-align:right;border-radius:12px;font-size:15px}nav button.on{background:var(--bg)}
+body{padding-bottom:20px}main{max-width:1100px;margin:0;margin-right:190px;padding:24px 32px}
+#app{column-count:2;column-gap:16px}#app>h1,#app>.mut,#app>.chips{column-span:all}.card{break-inside:avoid}.mini{width:130px}}
+
+:root{--bg:#f3f3f3;--card:#fff;--card2:#f7f7f7;--hov:#ededed;--ink:#1b1b1b;--mut:#666;--ac:#d9602a;--ok:#2e8b57;--ln:#0000001a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1c1c;--card:#2a2a2a;--card2:#242424;--hov:#353535;--ink:#f3f3f3;--mut:#a0a0a0;--ac:#e8702f;--ok:#5bc27f;--ln:#ffffff1a}}
+:root[data-theme="dark"]{--bg:#1c1c1c;--card:#2a2a2a;--card2:#242424;--hov:#353535;--ink:#f3f3f3;--mut:#a0a0a0;--ac:#e8702f;--ok:#5bc27f;--ln:#ffffff1a}
+body{background:var(--bg)}
+h1{background:none;-webkit-text-fill-color:currentColor;color:var(--ink);font-size:22px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;box-shadow:0 1px 2px #0000000d;backdrop-filter:none}
+button,.chip{background:var(--card);border:1px solid var(--ln);border-radius:8px;transition:background .15s,transform .1s}
+button:hover,.chip:hover{background:var(--hov)}button:active{transform:scale(.98)}
+button.pri{height:46px;padding:0 18px;background:var(--ac);color:#fff;border:0;box-shadow:0 1px 2px #0003;font-weight:600;font-size:15px}
+button.pri:hover{background:var(--ac);filter:brightness(1.08)}button.pri:active{filter:brightness(.92)}
+.bar i{background:var(--ac)}
+.ex{gap:12px;align-items:center;padding:12px 0}.ex input[type=checkbox]{flex:none}.ex .t{min-width:0}
+.fig{aspect-ratio:4/3;border-radius:10px;background:var(--card2);border:1px solid var(--ln)}.fig svg{width:100%;height:100%}
+.mini{width:132px}
+.ib{width:40px;height:40px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--ac);color:#fff;border:0;flex:none}.ib:hover{background:var(--ac);filter:brightness(1.1)}.ib svg{width:16px;height:16px;fill:currentColor;stroke:none;transform:scaleX(-1)}
+.qe{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}.qe label{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:4px}.qe input{width:54px;padding:4px 6px;border-radius:6px;border:1px solid var(--ln);background:var(--card2);color:var(--ink);font:inherit}
+.seg{position:relative;display:flex;background:var(--card2);border:1px solid var(--ln);border-radius:10px;padding:3px;margin:8px 0 14px;max-width:420px}
+.seg button{flex:1;border:0;background:none;position:relative;z-index:1}.seg button:hover{background:none}.seg button.on{font-weight:700}
+.seg i{position:absolute;top:3px;bottom:3px;right:3px;width:calc((100% - 6px)/4);background:var(--card);border:1px solid var(--ln);border-radius:8px;box-shadow:0 1px 3px #0002;transform:translateX(calc(var(--i)*-100%));transition:transform .22s cubic-bezier(.4,0,.2,1)}
+nav{background:var(--card2)}nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav button{display:flex;align-items:center;justify-content:center;gap:10px}nav .brand,nav .nf{display:none}
+#pl{background:var(--bg)}#pl.info{background:#0007;backdrop-filter:blur(6px);display:flex!important;align-items:center;justify-content:center;padding:20px}#pl.info>.card{width:100%;max-width:480px;max-height:92vh;overflow:auto}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#8885;border-radius:10px;border:2px solid transparent;background-clip:content-box}::-webkit-scrollbar-thumb:hover{background:#888a;background-clip:content-box}
+@media(min-width:860px){
+nav{width:210px;padding:16px 10px;gap:4px;border-left:1px solid var(--ln)}nav .brand{display:block;font-weight:700;font-size:18px;padding:6px 12px 14px}
+nav button{justify-content:flex-start;padding:10px 12px;font-size:14px;color:var(--ink)}nav button:hover{background:var(--hov)}nav button.on{background:var(--card);box-shadow:0 1px 2px #0001;color:var(--ac)}
+nav button.on::before{content:"";width:3px;height:16px;background:var(--ac);border-radius:2px;margin-inline-end:-4px}
+nav .nf{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding:8px 4px 0;border-top:1px solid var(--ln)}nav .nf button{border:1px solid var(--ln);background:var(--card)}nav .nf .mut{font-size:12px;padding:0 6px}
+main{max-width:1180px;margin-right:210px;padding:24px 32px}
+#app{display:grid;column-count:auto;gap:16px;align-items:start}
+#app>h1,#app>.mut,#app>.seg{grid-column:1/-1}#app>.seg{margin:0}
+#app.today{grid-template-columns:340px minmax(0,1fr)}#app.today>.gc{grid-column:2;grid-row:4/span 2}
+#app.plan,#app.prog{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.card{break-inside:auto;margin:0}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav><div class="brand">HomeFit</div><button data-t="today" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4"/></svg><span>امروز</span></button><button data-t="plan"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>برنامه</span></button><button data-t="prog"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span>پیشرفت</span></button><div class="nf"><div id="ver" class="mut"></div><div id="us" class="mut"></div><button id="ub" onclick="chkUpd()"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg><span id="ul">بررسی آپدیت</span></button></div></nav>
+<div id="pl"></div>
+<script>
+// ---------- poses: [Hx,Hy,Sx,Sy,Px,Py,Ex,Ey,Wx,Wy,Kx,Ky,Fx,Fy,(K2x,K2y,F2x,F2y)]
+const ST=[60,14,60,28,60,55,60,42,62,56,60,74,60,90];
+const up=(p,d)=>p.map((v,i)=>i%2?v-d:v);
+const PU=[20,52,28,58,62,70,28,74,28,90,80,79,98,88], PD=[20,74,28,80,62,82,44,84,28,90,80,85,98,89];
+const SQ=[44,30,50,44,60,66,66,44,80,46,78,66,62,90];
+const E={
+rope:{n:"طناب‌زنی",m:"قلب، ساق پا، چربی‌سوزی",h:"روی پنجه بپر، مچ دست را بچرخان و آرنج‌ها را نزدیک بدن نگه دار. ریتم ثابت و ارتفاع پرش کم.",s:500,a:[[60,14,60,28,60,55,70,44,78,54,60,74,60,90],up([60,14,60,28,60,55,70,44,78,54,60,74,60,90],8)]},
+push:{n:"شنا سوئدی",m:"سینه، جلو بازو (سرشانه)، پشت بازو",h:"دست‌ها کمی از عرض شانه بازتر، بدن یک خط صاف. ۳ ثانیه پایین بیا، منفجری بالا برو. اگر سخت بود زانوها را روی زمین بگذار.",s:1400,a:[PU,PD]},
+pike:{n:"شنا پایک",m:"سرشانه، پشت بازو، بالای سینه",h:"باسن را بالا ببر تا بدن شبیه V وارونه شود. سر را بین دست‌ها پایین بیاور و با فشار سرشانه برگرد.",s:1500,a:[[26,72,34,64,62,34,30,78,22,90,78,62,96,90],[30,86,34,78,62,34,44,84,22,90,78,62,96,90]]},
+dia:{n:"شنا الماسی",m:"پشت بازو، داخل سینه",h:"دست‌ها زیر سینه و انگشت‌ها به شکل الماس. آرنج‌ها نزدیک بدن، آهسته پایین و بالا.",s:1400,a:[PU,PD]},
+plank:{n:"پلانک",m:"شکم، مرکز بدن، سرشانه",h:"روی ساعد، بدن صاف. شکم و باسن را منقبض کن و نفس بکش. کمر نباید گود شود.",s:1800,a:[[20,66,30,72,64,74,30,88,44,88,82,82,100,88],[20,64,30,70,64,70,30,88,44,88,82,80,100,88]]},
+leg:{n:"بالا آوردن پا",m:"شکم پایین، خم‌کننده‌های ران",h:"به پشت بخواب، کف دست زیر باسن. پاها صاف را تا ۹۰ درجه بالا ببر و ۳ ثانیه آهسته پایین بیاور بدون چسبیدن کمر.",s:1600,a:[[14,84,26,86,56,86,40,88,52,88,76,86,96,86],[14,84,26,86,56,86,40,88,52,88,56,63,56,40]]},
+squat:{n:"اسکوات",m:"چهارسر ران، باسن",h:"پاها به عرض شانه، باسن را عقب ببر و تا موازی زمین پایین برو. زانو در راستای پنجه، پاشنه روی زمین. ۳ ثانیه پایین.",s:1500,a:[[60,14,60,28,60,55,70,40,82,42,60,74,60,90],SQ]},
+lunge:{n:"لانج عقب",m:"باسن، چهارسر، همسترینگ",h:"یک قدم بلند به عقب، زانوی عقب نزدیک زمین، تنه صاف. بین دو پا جابه‌جا شو.",s:1700,a:[[60,14,60,28,60,55,68,44,62,54,60,74,60,90],[60,30,60,44,60,68,68,58,62,68,76,70,76,90,46,84,36,90]]},
+bridge:{n:"پل باسن",m:"باسن، همسترینگ، کمر پایین",h:"به پشت، زانوها خم. باسن را بالا ببر، ۲ ثانیه در بالا فشار بده و باسن را سفت کن. با یک پا سخت‌تر می‌شود.",s:1500,a:[[14,84,26,86,58,86,40,88,52,88,80,68,86,88],[14,84,26,86,58,64,40,88,52,88,82,66,86,88]]},
+gm:{n:"گود مورنینگ",m:"همسترینگ، باسن، کمر",h:"دست‌ها پشت سر، زانو کمی خم. فقط از لگن خم شو تا تنه موازی زمین شود و با فشار باسن برگرد. کمر صاف.",s:1800,a:[[60,14,60,28,60,55,68,24,60,16,60,74,60,90],[90,54,80,52,46,56,76,44,88,48,48,74,46,90]]},
+calf:{n:"ساق ایستاده",m:"ساق پا",h:"روی پنجه تا جای ممکن بالا برو، ۲ ثانیه نگه دار و آهسته پایین بیا. برای سخت‌تر شدن تک‌پا.",s:1300,a:[ST,[60,8,60,22,60,49,60,36,62,50,60,68,64,86]]},
+sup:{n:"سوپرمن",m:"کمر (اکستنسور)، باسن، پشت شانه",h:"روی شکم، دست و پا و سینه را همزمان بالا ببر، ۲ ثانیه نگه دار و آرام پایین بیا. گردن خنثی.",s:1800,a:[[92,84,72,86,42,86,84,86,100,86,24,86,8,86],[94,72,72,76,42,86,86,72,102,66,24,78,8,72]]},
+snow:{n:"اسنو انجل معکوس",m:"تراپز، پشت سرشانه، کمر بالا",h:"روی شکم، سینه کمی بالا. دست‌ها را از جلو تا کنار ران با کنترل بکش و دوباره برگردان.",s:1800,a:[[92,80,72,84,42,86,82,80,100,76,24,86,8,86],[92,78,72,82,42,86,62,84,48,82,24,86,8,86]]},
+curl:{n:"جلو بازو با طناب",m:"جلو بازو، ساعد",h:"وسط طناب را زیر پا بگذار و دو سر را بگیر. آرنج‌ها ثابت، طناب را بالا بکش و با پا مقاومت بده. ساعد هم درگیر می‌شود.",s:1500,a:[ST,[60,14,60,28,60,55,60,42,72,34,60,74,60,90]]},
+row:{n:"شراگ و کول با طناب",m:"تراپز (کول)، سرشانه، ساعد",h:"روی طناب بایست و دو سر را بگیر. آرنج‌ها را بالا و بیرون تا سطح شانه بکش، بعد آهسته پایین. همزمان شانه‌ها را به گوش‌ها نزدیک کن.",s:1500,a:[ST,[60,14,60,28,60,55,76,34,64,34,60,74,60,90]]},
+bug:{n:"ددباگ",m:"شکم عمقی، مرکز بدن",h:"به پشت، دست‌ها بالا و زانوها ۹۰ درجه. پای مخالف دست را آرام دراز کن بدون اینکه کمر از زمین جدا شود.",s:1500,a:[[14,84,26,86,56,86,26,66,26,48,56,62,76,62,76,80,96,86],[14,84,26,86,56,86,26,66,26,48,76,80,96,86,56,62,76,62]]},
+burp:{n:"برپی",m:"تمام بدن، قلب",h:"پایین بیا، دست‌ها روی زمین، پا را به پلانک بپر، شنا اختیاری، برگرد و بپر. با ریتم کنترل‌شده.",s:1100,a:[ST,[44,40,50,52,62,72,56,76,66,90,78,72,62,90],PU,[44,40,50,52,62,72,56,76,66,90,78,72,62,90]]},
+mc:{n:"کوهنورد",m:"شکم، سرشانه، چربی‌سوزی",h:"حالت شنا، زانوها را سریع به سینه بکش. باسن پایین، شانه‌ها بالای مچ.",s:450,a:[[20,52,28,58,62,70,28,74,28,90,48,70,58,86,98,88,100,88],[20,52,28,58,62,70,28,74,28,90,80,79,98,88,48,70,58,86]]},
+sj:{n:"اسکوات پرشی",m:"پا، باسن، توان انفجاری",h:"اسکوات کن و منفجر بپر. نرم فرود بیا. اگر مفاصل حساس‌اند اسکوات ساده بزن.",s:800,a:[SQ,[60,0,60,14,60,41,62,28,62,42,60,60,60,74]]}
+};
+const DAYS=[
+{t:"روز ۱: فشار",s:"سینه، سرشانه، پشت بازو، شکم",e:["push","pike","dia","plank","leg"]},
+{t:"روز ۲: پا و باسن",s:"چهارسر، همسترینگ، باسن، ساق",e:["squat","lunge","bridge","gm","calf"]},
+{t:"روز ۳: کشش",s:"کمر، کول، جلو بازو، ساعد، شکم",e:["sup","snow","curl","row","bug"]},
+{t:"روز ۴: تمام بدن",s:"چربی‌سوزی و تمام عضلات",e:["burp","push","sj","mc","plank"]}
+];
+// ---------- state
+const K="homefit1";let S;
+try{S=(window.hf&&window.hf.load())||JSON.parse(localStorage.getItem(K))}catch(e){}
+const td=()=>new Date().toISOString().slice(0,10);
+if(!S||!S.w){S={start:td(),cur:0,done:{},w:[{d:td(),w:82,c:""}]}}
+S.v=S.v||1;S.schemaVersion=2;S.log=S.log||[];S.cfg=S.cfg||{};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}try{window.hf&&window.hf.save(JSON.stringify(S))}catch(e){}};
+const week=()=>Math.floor((new Date(td())-new Date(S.start))/6048e5)+1;
+const sets=()=>week()>=3?4:3;
+const dk=d=>td()+"|"+d;
+const $=s=>document.querySelector(s);
+let tab="today";
+// ---------- animation
+const norm=p=>p.length==18?p:[...p,p[10],p[11],p[12],p[13]];
+function anim(el,poses,ms){
+poses=poses.map(norm);
+el.innerHTML='<svg viewBox="0 0 120 100"><line class="g" x1="0" y1="92" x2="120" y2="92"/><path class="b2"/><path class="b2"/><path/><path/><path/><circle r="7"/></svg>';
+const P=el.querySelectorAll("path"),C=el.querySelector("circle"),t0=performance.now(),N=poses.length;
+function f(t){if(!el.isConnected)return;
+let x=(t-t0)/ms,i=Math.floor(x)%N,r=x%1;r=r*r*(3-2*r);
+const a=poses[i],b=poses[(i+1)%N],q=a.map((v,k)=>v+(b[k]-v)*r);
+const g=k=>q[k*2]+" "+q[k*2+1];
+// idx: H0 S1 P2 E3 W4 K5 F6 K2 7 F2 8
+P[0].setAttribute("d","M"+g(2)+"L"+g(7)+"L"+g(8));
+P[1].setAttribute("d","M"+g(1)+"L"+g(3)+"L"+g(4));
+P[2].setAttribute("d","M"+g(1)+"L"+g(2));
+P[3].setAttribute("d","M"+g(2)+"L"+g(5)+"L"+g(6));
+P[4].setAttribute("d","M"+g(1)+"L"+g(0));
+C.setAttribute("cx",q[0]);C.setAttribute("cy",q[1]);
+requestAnimationFrame(f)}
+requestAnimationFrame(f)}
+function anim(el,poses,ms,hl){hl=hl||"";poses=poses.map(norm);
+const sg=[[2,7,10,"l",1],[7,8,8,"s",1],[2,5,11,"l",0],[5,6,9,"s",0],[2,7,12,"x",1,.45],[2,5,12,"x",0,.45],[1,2,16,"t",0],[1,3,8,"u",0],[3,4,6.5,"f",0]];
+const hi=k=>hl.includes(k);
+let h='<svg viewBox="0 0 120 100" style="--sk:#e2ab80;--sd:#b98058"><ellipse cx="60" cy="93" rx="48" ry="3.5" fill="#0005" style="stroke:none"/><line class="g" x1="4" y1="92" x2="116" y2="92"/>';
+sg.forEach(s=>{const k=s[3];h+=`<path style="stroke:${k=="x"?"#2f4a8a":hi(k)?"#ff5a3c":s[4]?"var(--sd)":"var(--sk)"};stroke-width:${s[2]};${hi(k)&&k!="x"?"filter:drop-shadow(0 0 2.5px #ff5a3c)":""}"/>`});
+h+=`<circle style="fill:${hi("g")?"#ff5a3c":"#2f4a8a"}" r="7"/><circle style="fill:${hi("u")?"#ff5a3c":"var(--sk)"}" r="5.5"/><circle style="fill:var(--sk)" r="6.5"/><circle style="fill:var(--sk)" r="3"/><circle style="fill:#eee" r="3.6"/><circle style="fill:#eee" r="3.6"/></svg>`;
+el.innerHTML=h;
+const P=el.querySelectorAll("path"),C=el.querySelectorAll("circle"),t0=performance.now(),N=poses.length;
+function f(t){if(!el.isConnected)return;if(t-(f.l||0)<32||document.hidden){requestAnimationFrame(f);return}f.l=t;let x=Math.max(0,t-t0)/ms,i=Math.floor(x)%N,r=x%1;r*=r*(3-2*r);
+const a=poses[i],b=poses[(i+1)%N],q=a.map((v,k)=>v+(b[k]-v)*r),g=k=>[q[k*2],q[k*2+1]];
+sg.forEach((s,j)=>{const A=g(s[0]);let B=g(s[1]);if(s[5])B=[A[0]+(B[0]-A[0])*s[5],A[1]+(B[1]-A[1])*s[5]];P[j].setAttribute("d",`M${A}L${B}`)});
+[[2,0],[1,1],[0,2],[4,3],[6,4],[8,5]].forEach(([k,c])=>{const A=g(k);C[c].setAttribute("cx",A[0]);C[c].setAttribute("cy",A[1])});
+requestAnimationFrame(f)}requestAnimationFrame(f)}
+const HL={rope:"ls",push:"tu",pike:"u",dia:"u",plank:"t",leg:"tl",squat:"lg",lunge:"lg",bridge:"g",gm:"g",calf:"s",sup:"tg",snow:"tu",curl:"uf",row:"uf",bug:"t",burp:"tlg",mc:"tl",sj:"lgs"};
+function fig(id,ex){const d=document.getElementById(id);if(d)anim(d,E[ex].a,E[ex].s,HL[ex])}
+const cf=id=>Object.assign(id=="rope"?{sets:1,work:180,rest:0}:{sets:sets(),work:40,rest:20,reps:0},(S.cfg||{})[id]);
+function cfgUI(id){const c=cf(id);return `<div class="row" style="text-align:right;margin:10px 0">${[["sets","ست"],["work","کار (ثانیه)"],["rest","استراحت (ثانیه)"],["reps","هدف تکرار (اختیاری)"]].map(([k,l])=>`<label class="mut" style="flex:1">${l}<input type="number" id="c_${k}" min="0" value="${c[k]}" onchange="setCfg('${id}')"></label>`).join("")}</div><div class="mut" style="margin-bottom:8px">تغییرها خودکار ذخیره می‌شوند. اگر دست نزنی، مقدار پیش‌فرض اجرا می‌شود و تمرین بدون تأیید به حرکت بعدی می‌رود.</div>`}
+function setCfg(id){const g=k=>Math.max(k=="rest"||k=="reps"?0:1,Math.min(600,parseInt($("#c_"+k).value)||0));S.cfg=S.cfg||{};S.cfg[id]={sets:g("sets"),work:g("work"),rest:g("rest"),reps:g("reps")};save()}
+// ---------- views
+function render(){
+document.querySelectorAll("nav [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));
+$("#app").innerHTML=tab=="today"?vToday():tab=="plan"?vPlan():vProg();
+if(tab=="prog")wireProg();if(tab=="today")DAYS[S.cur].e.forEach(id=>fig("m_"+id,id));$("#app").className=tab;nums($("#app"));nums($("nav"));
+}
+function dayDone(d){const o=S.done[dk(d)]||{};return DAYS[d].e.filter(x=>o[x]).length}
+function vToday(){
+const d=S.cur,D=DAYS[d],n=dayDone(d),tot=D.e.length;
+const mins=Math.round(["rope",...D.e].reduce((a,id)=>{const c=cf(id);return a+c.sets*(c.work+c.rest)},0)/60);
+return `<h1>سلام، امروز تمرین چطوره؟</h1>
+<div class="mut">هفته ${week()} · ${sets()} ست برای هر حرکت · وزن فعلی ${S.w[S.w.length-1].w} کیلو</div>
+<div class="seg" style="--i:${d}">${DAYS.map((x,i)=>`<button class="${i==d?"on":""}" onclick="segGo(${i})">${x.t.split(":")[0]}</button>`).join("")}<i></i></div>
+<div class="card"><h2>${D.t}</h2><div class="mut">${D.s}</div>
+<div class="mut">حدود ${mins} دقیقه، شامل گرم‌کردن با طناب + ${D.e.length} حرکت. ست و زمان هر حرکت را از داخل آن تنظیم کن.</div>
+<div class="bar" style="margin:10px 0"><i style="width:${n/tot*100}%"></i></div>
+<button class="pri" onclick="play(${d})">▶ پخش کل تمرین</button></div>
+<div class="card gc"><h2>چک‌لیست امروز (${n}/${tot})</h2>
+${D.e.map(id=>{const o=(S.done[dk(d)]||{})[id];return `<div class="ex"><input type="checkbox" ${o?"checked":""} onchange="tick(${d},'${id}',this.checked)"><div class="t" onclick="info('${id}')"><b>${E[id].n}</b><div class="mut">${E[id].m}</div><div class="qe" onclick="event.stopPropagation()"><label>ست<input type="number" min="1" value="${cf(id).sets}" onchange="qe('${id}','sets',this.value)"></label><label>ثانیه<input type="number" min="1" value="${cf(id).work}" onchange="qe('${id}','work',this.value)"></label><label>تکرار<input type="number" min="0" value="${cf(id).reps}" onchange="qe('${id}','reps',this.value)"></label></div></div><button class="ib" title="شروع این حرکت" onclick="play(${d},'${id}')"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button><div id="m_${id}" class="fig mini" onclick="info('${id}')"></div></div>`}).join("")}</div>
+<div class="card"><h2>نکات علمی</h2><div class="mut">• پروتئین: حدود ۱٫۸ گرم به ازای هر کیلو، یعنی تقریباً ۱۴۰ تا ۱۶۰ گرم در روز.<br>• کسری کالری ملایم (حدود ۳۰۰ تا ۵۰۰ کالری) برای کاهش چربی بدون از دست دادن عضله.<br>• هر هفته سخت‌تر کن: از هفته ۳ تعداد ست‌ها ۴ می‌شود. حرکت را کندتر و با کنترل انجام بده.<br>• ۷ تا ۹ ساعت خواب و روزهای استراحت بین جلسه‌ها.</div></div>`}
+function vPlan(){return `<h1>برنامه هفتگی</h1><div class="mut">۴ روز تمرین، ۳ روز استراحت. مثلاً شنبه، دوشنبه، چهارشنبه، جمعه. هر عضله حداقل یک بار فشار مستقیم می‌بیند و پا، شکم و تمام‌بدن بیشتر.</div>`+
+DAYS.map((D,i)=>`<div class="card"><h2>${D.t}</h2><div class="mut">${D.s}</div>${["rope",...D.e].map(id=>`<div class="ex"><div class="t" onclick="info('${id}')"><b>${E[id].n}</b><div class="mut">${E[id].m}</div></div></div>`).join("")}</div>`).join("")}
+function info(id){const x=E[id];const p=$("#pl");p.style.display="block";document.body.style.overflow="hidden";p.className="info";p.onclick=e=>{if(e.target==p)closeP()};
+p.innerHTML=`<div class="card"><h2>${x.n}</h2><div id="fg" class="fig"></div><div style="margin:8px 0">${x.m.split("،").map(m=>`<span class="tag">${m.trim()}</span>`).join("")}</div><p style="text-align:right">${x.h}</p>${cfgUI(id)}<button class="pri" onclick="closeP()">بستن</button></div>`;nums(p);fig("fg",id)}
+function closeP(){stopT();document.body.style.overflow="";$("#pl").style.display="none";render()}
+function tick(d,id,v){const k=dk(d);S.done[k]=S.done[k]||{};if(v)S.done[k][id]=1;else delete S.done[k][id];
+if(dayDone(d)==DAYS[d].e.length&&v)S.cur=(d+1)%4;save();render()}
+// ---------- progress
+function vProg(){
+const L=S.w[S.w.length-1],h=1.74,bmi=(L.w/(h*h)).toFixed(1);
+const m=new Date().toISOString().slice(0,7);
+return `<h1>پیشرفت</h1>
+<div class="card"><h2>ثبت وزن و دور کمر</h2><div class="row"><input id="wi" type="number" step="0.1" placeholder="وزن (کیلو)" value="${L.w}"><input id="ci" type="number" step="0.5" placeholder="دور کمر (سانتی)"></div><button class="pri" style="margin-top:8px" onclick="addW()">ذخیره امروز</button><div class="mut" style="margin-top:6px">قد ۱۷۴ · BMI فعلی ${bmi}</div>${chart()}</div>
+<div class="card"><h2>گزارش ماهانه</h2><input id="mi" type="month" value="${m}"><div id="rp" style="margin-top:10px"></div></div>
+<div class="card"><h2>تنظیمات</h2><label class="mut">هفته فعلی (ست پیش‌فرض: ${sets()})<input type="number" id="wk" min="1" value="${week()}" onchange="setWk()"></label><label class="mut">یادآور تمرین (ساعت)<input type="time" id="rm" value="${S.rem||""}" onchange="setRem()"></label><div class="row" style="margin-top:8px"><button onclick="setTheme('light')">روشن</button><button onclick="setTheme('dark')">تیره</button><button onclick="setTheme('')">خودکار</button></div><div class="row" style="margin-top:8px"><button onclick="setDg('fa')">ارقام فارسی</button><button onclick="setDg('en')">ارقام لاتین</button></div><div class="row" style="margin-top:8px"><button style="flex:1" onclick="chkUpd()">بررسی آپدیت</button></div><div class="row" style="margin-top:8px"><button style="flex:1" onclick="exp()">خروجی بکاپ</button><label class="chip" style="flex:1;text-align:center">ورود بکاپ<input type="file" accept=".json" hidden onchange="imp(this)"></label></div></div>
+<div class="card"><button onclick="resetAll()">پاک کردن همه داده‌ها</button><div class="mut" style="margin-top:6px">داده‌ها فقط روی همین مرورگر ذخیره می‌شوند.</div></div>`}
+function chart(){const a=S.w;if(a.length<2)return"";const ws=a.map(x=>x.w),mn=Math.min(...ws)-1,mx=Math.max(...ws)+1;
+return `<svg class="ch" viewBox="0 0 300 120" preserveAspectRatio="none"><polyline points="${a.map((x,i)=>(i/(a.length-1)*296+2)+","+(116-(x.w-mn)/(mx-mn)*112)).join(" ")}"/></svg>`}
+function addW(){const w=parseFloat($("#wi").value);if(!w)return;const c=$("#ci").value;
+const i=S.w.findIndex(x=>x.d==td());const o={d:td(),w,c};if(i>=0)S.w[i]=o;else S.w.push(o);save();render()}
+function resetAll(){S={start:td(),cur:0,done:{},v:1,log:[],cfg:{},w:[{d:td(),w:82,c:""}]};save();render()}
+function wireProg(){const mi=$("#mi");const go=()=>{
+const m=mi.value,days={};let ex=0;
+for(const k in S.done){if(k.slice(0,7)!=m)continue;const [d,i]=k.split("|");const c=Object.keys(S.done[k]).length;ex+=c;if(c==DAYS[i].e.length)days[k]=1}
+const ws=S.w.filter(x=>x.d.slice(0,7)==m);let t="";
+if(ws.length){const f=ws[0],l=ws[ws.length-1],df=(l.w-f.w).toFixed(1);t=`وزن: ${f.w} ← ${l.w} کیلو (${df>0?"+":""}${df})`;
+const cs=ws.filter(x=>x.c);if(cs.length>1)t+=`<br>دور کمر: ${cs[0].c} ← ${cs[cs.length-1].c} (${(cs[cs.length-1].c-cs[0].c).toFixed(1)})`}else t="وزنی در این ماه ثبت نشده.";
+const n=Object.keys(days).length;
+$("#rp").innerHTML=`جلسه‌های کامل: <b>${n}</b> از حدود ۱۶ جلسه هدف<div class="bar" style="margin:6px 0"><i style="width:${Math.min(100,n/16*100)}%"></i></div>حرکت‌های تیک‌خورده: <b>${ex}</b><br>ست‌های ثبت‌شده: <b>${S.log.filter(l=>l.d.slice(0,7)==m).length}</b> · میانگین RPE: ${(()=>{const L=S.log.filter(l=>l.d.slice(0,7)==m&&l.p);return L.length?(L.reduce((a,l)=>a+l.p,0)/L.length).toFixed(1):"-"})()}<br>${t}<div class="mut" style="margin-top:6px">${n>=14?"عالی بود! ادامه بده و شدت را بیشتر کن.":n>=8?"خوب است. هدف: حداقل ۴ جلسه در هفته.":"سعی کن منظم‌تر شوی. حتی جلسه کوتاه هم ارزش دارد."}</div>`};
+mi.onchange=go;go()}
+// ---------- player
+let steps=[],si=0,rem=0,iv=null,paused=false,wl=null,day=0;
+function beep(f,d){try{const c=beep.c||(beep.c=new (window.AudioContext||window.webkitAudioContext)());const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.value=.15;o.start();o.stop(c.currentTime+d)}catch(e){}}
+function stopT(){clearInterval(iv);iv=null;try{wl&&wl.release()}catch(e){}}
+function play(d,only){day=d;steps=[];(only?[only]:["rope",...DAYS[d].e]).forEach(id=>{const c=cf(id);for(let s=1;s<=c.sets;s++){steps.push({id,k:"work",sec:c.work,set:s,sets:c.sets});if(c.rest>0&&id!="rope")steps.push({id,k:"rest",sec:c.rest,set:s,sets:c.sets})}});
+si=0;paused=false;$("#pl").style.display="block";$("#pl").className="";$("#pl").onclick=null;document.body.style.overflow="hidden";try{navigator.wakeLock.request("screen").then(l=>wl=l)}catch(e){}
+show();iv=setInterval(tickT,1000)}
+function show(){const s=steps[si];rem=s.sec;
+const nx=steps.slice(si+1).find(x=>x.k=="work");const x=E[s.id];
+$("#pl").innerHTML=`<div class="mut">مرحله ${si+1} از ${steps.length}</div><div class="bar"><i style="width:${si/steps.length*100}%"></i></div>
+<h2 class="${s.k}" style="margin-top:10px">${s.k=="work"?"کار: ":"استراحت · بعدی: "}${s.k=="work"||!nx?x.n:E[nx.id].n}</h2>
+<div class="mut">ست ${s.set} از ${s.sets}${cf(s.id).reps?" · هدف "+cf(s.id).reps+" تکرار":""}</div>
+<div id="fg" class="fig"></div><div>${(s.k=="work"?x:E[(nx||s).id]).m.split("،").map(m=>`<span class="tag">${m.trim()}</span>`).join("")}</div>
+<div id="tm" class="big ${s.k}">${rem}</div><div class="mut" style="text-align:right">${s.k=="work"?x.h:`<div class="row"><input id="lr" type="number" placeholder="تکرار یا ثانیه انجام‌شده"><input id="lp" type="number" min="1" max="10" placeholder="RPE از ۱ تا ۱۰"></div><input id="ln" placeholder="یادداشت کوتاه (اختیاری)" style="margin-top:6px;width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink)">`}</div>
+<div class="row"><button onclick="paused=!paused;this.textContent=paused?'ادامه':'توقف'" style="flex:1">توقف</button><button onclick="nextS()" style="flex:1">رد کردن</button><button onclick="closeP()" style="flex:1">خروج</button></div>`;
+nums($("#pl"));fig("fg",s.k=="work"?s.id:(nx||s).id);beep(s.k=="work"?880:520,.25);navigator.vibrate&&navigator.vibrate(150)}
+function tickT(){if(paused)return;rem--;const t=$("#tm");if(t)t.textContent=(S.dg||"fa")=="fa"?String(rem).replace(/\d/g,d=>FA[d]):rem;if(rem>0&&rem<=3)beep(660,.1);if(rem<=0)nextS()}
+function setWk(){const w=Math.max(1,+$("#wk").value||1);S.start=new Date(Date.now()-(w-1)*6048e5).toISOString().slice(0,10);save();render()}
+function setRem(){S.rem=$("#rm").value;save()}
+function setTheme(t){S.theme=t;applyTheme();save()}
+function applyTheme(){if(S.theme)document.documentElement.dataset.theme=S.theme;else delete document.documentElement.dataset.theme}
+function exp(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="homefit-backup-"+td()+".json";a.click()}
+function imp(i){const f=i.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(o&&o.w){S=o;S.log=S.log||[];S.cfg=S.cfg||{};save();applyTheme();render()}})}
+function nextS(){const s=steps[si];
+if(s.k=="rest"){const r=$("#lr");if(r&&(r.value||$("#lp").value||$("#ln").value)){S.log.push({d:td(),id:s.id,set:s.set,r:+r.value||0,p:+$("#lp").value||0,n:$("#ln").value});save()}}
+if(s.k=="work"&&s.set==s.sets&&s.id!="rope"||(s.k=="rest"&&s.set==s.sets&&s.id!="rope")){const k=dk(day);S.done[k]=S.done[k]||{};S.done[k][s.id]=1;save()}
+si++;if(si>=steps.length){stopT();if(dayDone(day)==DAYS[day].e.length){S.cur=(day+1)%4;save()}
+$("#pl").innerHTML=`<h1 style="margin-top:60px">🎉 تمرین تمام شد!</h1><p class="mut">همه حرکت‌ها در چک‌لیست تیک خورد. آب بخور و کشش سبک بده.</p><button class="pri" onclick="closeP()">بازگشت</button>`;beep(988,.5);return}
+show()}
+document.querySelectorAll("nav [data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+const FA="۰۱۲۳۴۵۶۷۸۹";
+function nums(el){if(!el)return;const fa=(S.dg||"fa")=="fa",w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=n.nodeValue,o=fa?v.replace(/\d/g,d=>FA[d]):v.replace(/[۰-۹]/g,d=>FA.indexOf(d));if(o!==v)n.nodeValue=o}}
+function qe(id,k,v){S.cfg[id]=Object.assign({},S.cfg[id],{[k]:Math.max(k=="reps"?0:1,+v||0)});save();render()}
+function segGo(i){const s=$(".seg");if(s)s.style.setProperty("--i",i);setTimeout(()=>{S.cur=i;save();render()},200)}
+function setDg(v){S.dg=v;save();render()}
+let us="";function chkUpd(){if(!window.hf)return;if(us=="ready")return hf.install();hf.check()}
+function upd(s){us=s.k;const m={checking:"در حال بررسی…",none:"آخرین نسخه نصب است",avail:"نسخه "+s.v+" در حال دانلود",prog:"دانلود: "+Math.round(s.p)+"%",ready:"آماده نصب است",err:"بررسی آپدیت ناموفق بود"};$("#us").textContent=m[s.k]||"";$("#ul").textContent=s.k=="ready"?"نصب و راه‌اندازی مجدد":"بررسی آپدیت";nums($("nav"))}
+if(window.hf&&hf.version){$("#ver").textContent="نسخه "+hf.version();hf.onUpd(upd)}else $("#ver").textContent="نسخه وب";
+applyTheme();
+setInterval(()=>{const h=new Date().toTimeString().slice(0,5);const nt=(k,t,b)=>{if(S[k]!=td()){S[k]=td();save();try{Notification.requestPermission().then(p=>p=="granted"&&new Notification(t,{body:b}))}catch(e){}}};
+if(S.rem&&h==S.rem)nt("lastN","وقت تمرینه 💪",DAYS[S.cur].t+" منتظرته");
+if(h=="21:00"){const n=Object.values(S.done).reduce((a,o)=>a+Object.keys(o).length,0);nt("lastS","خلاصه امروز","تعداد کل حرکت‌های انجام‌شده تا الان: "+n)}},20000);
+render();
+</script>
+</body>
+</html>

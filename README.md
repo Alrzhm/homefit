@@ -1,10 +1,2 @@
-# HomeFit Desktop (v13.0.0)
-
-شامل:
-- `src/index.html`
-- `main.js`
-- `preload.js`
-- `updater.js`
-- `package.json`
-- `build/`
-- `.github/workflows/release.yml`
+اگه خوب بود لطفا ستاره بدین
+برنامه کامل ورزش در خانه همراه با مدیریت کالری 

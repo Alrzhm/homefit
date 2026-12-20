@@ -37,8 +37,7 @@
       {
         "provider": "github",
         "owner": "Alrzhm",
-        "repo": "homefit",
-        "draft": false
+        "repo": "homefit"
       }
     ]
   }

@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>HomeFit</title>
+<meta name="claude:search" content="اپ تمرین خانگی فارسی و انگلیسی با طراحی شیشه‌ای تیره و روشن. شامل برنامه هفتگی، تایمر تمام‌صفحه با بیت، انیمیشن حرکت‌ها، ثبت تغذیه و کالری، ثبت اندازه‌های بدن با نمودار و بانک حرکات. شبیه اپ‌های Apple Fitness.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b0d17;--glass:rgba(24,28,44,.76);--glass2:rgba(255,255,255,.06);--gb:rgba(255,255,255,.14);
+  --hov:rgba(255,255,255,.12);--ink:#f5f7ff;--mut:#a3abc4;--ac:#ff6b4a;--ac2:#ff4572;--ok:#4cd98b;--ln:rgba(255,255,255,.12);
+  --opt-bg:#141827;--opt-fg:#f5f7ff
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#eef1f8;--glass:rgba(255,255,255,.86);--glass2:rgba(0,0,0,.04);--gb:rgba(0,0,0,.09);
+  --hov:rgba(0,0,0,.07);--ink:#171a26;--mut:#5e657d;--ac:#e8552f;--ac2:#e03862;--ok:#229954;--ln:rgba(0,0,0,.1);
+  --opt-bg:#ffffff;--opt-fg:#171a26
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:"Vazirmatn","Inter",Tahoma,system-ui,sans-serif;font-size:14.5px;line-height:1.65;font-variant-numeric:tabular-nums;min-height:100vh}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(760px 520px at 90% 5%,rgba(255,107,74,.24),transparent),
+             radial-gradient(760px 560px at 8% 92%,rgba(116,92,255,.22),transparent),
+             radial-gradient(600px 460px at 55% 48%,rgba(56,189,248,.11),transparent),var(--bg)
+}
+h1{font-size:25px;margin:0;font-weight:700;letter-spacing:-.3px}
+h2{font-size:15px;margin:0;font-weight:700}
+.mut{color:var(--mut);font-size:12.5px}
+.card{background:var(--glass);border:1px solid var(--gb);border-radius:22px;backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 14px 36px rgba(0,0,0,.22);padding:16px}
+button,.chip,select,input{font:inherit;color:var(--ink);border-radius:13px;border:1px solid var(--gb);background:var(--glass2)}
+button,.chip{padding:8px 12px;cursor:pointer;transition:.16s ease;white-space:nowrap}
+button:hover,.chip:hover{background:var(--hov)}
+button:active{transform:scale(.97)}
+button.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;font-weight:700;box-shadow:0 8px 22px rgba(255,90,90,.28)}
+button.ghost{background:transparent}
+button.danger{color:#ff6b7a;border-color:rgba(255,107,122,.35)}
+select{padding:8px 11px;background-color:var(--opt-bg);color:var(--opt-fg)}
+select option,select optgroup{background-color:var(--opt-bg);color:var(--opt-fg)}
+input{padding:8px 11px;width:100%}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.stack{display:flex;flex-direction:column;gap:7px}
+.bar{height:7px;background:var(--ln);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:999px;transition:width .35s ease}
+
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh;gap:16px;padding:14px}
+nav{position:sticky;top:14px;height:calc(100vh - 28px);display:flex;flex-direction:column;gap:5px;padding:16px 12px;border-radius:26px;background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(22px)}
+.brand{font-weight:700;font-size:19px;padding:4px 10px 12px}
+.prof{display:flex;gap:10px;align-items:center;padding:8px 10px 14px;border-bottom:1px solid var(--ln);margin-bottom:6px}
+.av{width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,107,74,.55);flex:none;background:var(--glass2)}
+nav button{display:flex;align-items:center;gap:10px;border:0;background:transparent;border-radius:14px;padding:10px 12px;text-align:start;font-size:14px;white-space:normal}
+nav button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:600}
+.nf{margin-top:auto;padding-top:10px;border-top:1px solid var(--ln);display:flex;flex-direction:column;gap:6px}
+main{min-width:0;padding:4px 4px 28px}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr;padding:10px;padding-bottom:84px}
+  nav{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;border-radius:20px 20px 0 0;padding:6px;overflow-x:auto;z-index:10}
+  nav .brand,.prof,.nf{display:none}
+  nav button{flex:1;min-width:76px;justify-content:center;font-size:12px;padding:8px;white-space:nowrap}
+}
+
+.bday-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:18px;margin-bottom:12px;background:linear-gradient(135deg,rgba(255,107,74,.22),rgba(124,92,255,.22));border:1px solid rgba(255,180,120,.45)}
+.balloon-layer{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
+.balloon{position:absolute;bottom:-60px;width:16px;height:21px;border-radius:50% 50% 48% 52%;opacity:.82;animation:floatUp var(--dur,7s) ease-in forwards}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:18px;background:rgba(255,255,255,.45)}
+@keyframes floatUp{
+  0%{transform:translateY(0) translateX(0) rotate(-4deg);opacity:0}
+  15%{opacity:.85}
+  85%{opacity:.85}
+  100%{transform:translateY(-112vh) translateX(var(--drift,18px)) rotate(6deg);opacity:0}
+}
+
+.qt{color:var(--mut);margin:4px 0 10px;font-size:13.5px}
+.wk-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:22px 0 14px;padding-top:14px;overflow:visible}
+@media(max-width:700px){.wk{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.wd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px 10px;border-radius:18px;position:relative;overflow:visible}
+.wd.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0}
+.wd.td{outline:2px solid #7c5cff}
+.wd em{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#7c5cff;color:#fff;font-size:10.5px;font-weight:700;font-style:normal;padding:2px 10px;border-radius:999px;z-index:5;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.wd select{width:100%;font-size:11px;padding:4px;margin-top:4px}
+
+.pg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:1280px){.pg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.pg{grid-template-columns:repeat(1,minmax(0,1fr))}}
+.pn,.pn>.card{height:100%}
+.pn>.card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14px}
+.pn-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pn-head h2{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd{cursor:grab;color:var(--mut);user-select:none;padding:2px 4px;border-radius:8px;font-size:13px}
+.big-num{font-size:28px;font-weight:700;line-height:1.15}
+.big-num small{font-size:12px;color:var(--mut);font-weight:400}
+.water-box{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;border-radius:14px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35)}
+.water-box b{font-size:17px}
+
+.xs{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+.xc{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:22px;background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(18px)}
+.xc.dn{border-color:rgba(76,217,139,.75)}
+.fig{aspect-ratio:16/10;border-radius:16px;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.12),rgba(10,12,22,.72));border:1px solid var(--gb);cursor:pointer;overflow:hidden;position:relative}
+.fig svg,.fig img{width:100%;height:100%;object-fit:cover;display:block}
+.muscle-pill{position:absolute;top:8px;inset-inline-start:8px;background:rgba(11,13,23,.82);border:1px solid rgba(255,107,74,.55);color:#ff9b82;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600;backdrop-filter:blur(6px)}
+.qe{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.qe label{font-size:11.5px;color:var(--mut);display:flex;flex-direction:column;gap:2px}.qe input{padding:5px 7px}
+.ib{width:42px;height:42px;border-radius:50%;padding:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;flex:none}
+.ib svg{width:15px;height:15px;fill:currentColor}
+.done-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:15px;font-weight:600;border:1px solid var(--gb);background:var(--glass2)}
+.done-btn.on{background:rgba(76,217,139,.18);border-color:rgba(76,217,139,.75);color:var(--ok)}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:14px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:14px}
+.st b{font-size:23px;display:block}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
+.fgrid label{font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.pr{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--ln)}.pr:first-child{border-top:0}.pr .t{flex:1;min-width:0}
+.meal-stack{display:flex;flex-direction:column;gap:6px;min-width:128px}
+.meal-stack label{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut)}
+.meal-stack input{width:76px;padding:5px 7px}
+.food-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:8px;max-height:300px;overflow:auto;padding-top:10px}
+.fi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:15px;background:var(--glass2);border:1px solid var(--gb);cursor:pointer;text-align:start}
+.fi:hover{background:var(--hov)}
+svg.ch{width:100%;height:195px;overflow:visible}
+.insight{border-inline-start:4px solid var(--ac);padding:12px 14px;border-radius:14px;background:var(--glass2);margin-top:12px}
+
+.act-row{display:grid;grid-template-columns:1.6fr .75fr .75fr auto;gap:8px;align-items:end;padding:10px;border-radius:15px;background:var(--glass2);border:1px solid var(--gb);margin-bottom:8px}
+@media(max-width:680px){.act-row{grid-template-columns:1fr 1fr}}
+
+#pl{position:fixed;inset:0;z-index:30;display:none;overflow:auto}
+#pl.info.open{display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.64);backdrop-filter:blur(10px)}
+#pl.focus.open{display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(820px 520px at 85% 10%,rgba(255,107,74,.22),transparent),radial-gradient(820px 600px at 12% 90%,rgba(124,92,255,.22),transparent),var(--bg)}
+.focus-wrap{width:100%;max-width:1200px;display:flex;flex-direction:column;gap:16px}
+.focus-top{display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(18px)}
+.focus-body{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:stretch}
+@media(max-width:920px){.focus-body{grid-template-columns:1fr}}
+.focus-anim{min-height:410px;display:flex;flex-direction:column;justify-content:space-between}
+.focus-anim .fig{flex:1;min-height:310px;cursor:default}
+.focus-hint{margin-top:12px;font-size:16px;line-height:1.7}
+.ringw{position:relative;width:188px;aspect-ratio:1;margin:6px auto}.ringw svg{width:100%;height:100%}.rb{fill:none;stroke:var(--ln);stroke-width:8}.rf{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .9s linear}.rf.work{stroke:var(--ac)}.rf.rest{stroke:var(--ok)}
+.ringw .big{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;font-weight:700}
+
+@keyframes viewIn{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+#app.view-enter{animation:viewIn .26s cubic-bezier(.22,1,.36,1)}
+button,.chip{position:relative;overflow:hidden;transition:background .18s ease,box-shadow .2s ease,border-color .2s ease,opacity .18s ease}
+button:hover,.chip:hover{box-shadow:0 4px 12px rgba(0,0,0,.14)}
+button:active,.chip:active{opacity:.9}
+.widget-soft-pulse{animation:widgetSoftPulse .38s cubic-bezier(.22,1,.36,1)}
+@keyframes widgetSoftPulse{0%{background-color:rgba(255,107,74,.14)}100%{background-color:transparent}}
+button.pri:hover{box-shadow:0 10px 26px rgba(255,90,90,.42)}
+button.danger:hover{background:rgba(255,107,122,.16);box-shadow:0 6px 18px rgba(255,107,122,.22)}
+.rpl{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:rgba(255,255,255,.35);pointer-events:none;animation:rplAnim .52s ease-out forwards}
+@keyframes rplAnim{to{transform:translate(-50%,-50%) scale(4.2);opacity:0}}
+
+.pr.drag-item{cursor:grab;border-radius:12px;padding:10px 8px;transition:background .15s,transform .15s}
+.pr.drag-item:active{cursor:grabbing}
+.pr.drag-item.dragging{opacity:.45;background:var(--hov)}
+.pr.drag-item.drag-over{border-top:2px solid var(--ac)!important;background:rgba(255,107,74,.08)}
+.rest-panel{flex:1;min-height:310px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:16px;background:radial-gradient(circle at 50% 45%,rgba(76,217,139,.14),rgba(10,12,22,.65));border:1px solid rgba(76,217,139,.35);text-align:center;padding:24px}
+.rest-panel .rest-ico{font-size:52px;line-height:1}
+.rest-panel h3{margin:0;font-size:24px;color:var(--ok)}
+
+
+.cal-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.cal-grid-7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.cal-cell{min-height:66px;padding:7px;border-radius:14px;border:1px solid var(--gb);background:var(--glass2);display:flex;flex-direction:column;justify-content:space-between;font-size:12px}
+.cal-cell.done{background:rgba(76,217,139,.18);border-color:rgba(76,217,139,.7)}
+.cal-cell.partial{background:rgba(255,107,74,.14);border-color:rgba(255,107,74,.5)}
+.cal-cell.missed{opacity:.72}
+.cal-cell.today-c{outline:2px solid #7c5cff}
+.cal-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:4px}
+.cal-grid-12{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.cal-mcard{padding:12px;border-radius:16px;border:1px solid var(--gb);background:var(--glass2)}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav id="nav"></nav>
+  <main id="app"></main>
+</div>
+<div id="pl"></div>
+<div id="balloons" class="balloon-layer"></div>
+
+<script>
+const CATS={
+  "همه":["همه","All"],"میوه":["میوه","Fruits"],"سبزیجات":["سبزیجات","Vegetables"],"نان":["نان","Bread"],
+  "لبنیات":["لبنیات","Dairy"],"پروتئین":["پروتئین","Protein"],"حبوبات":["حبوبات","Legumes"],
+  "غذا":["غذا","Meals"],"غلات":["غلات","Grains"],"آجیل":["آجیل","Nuts"],"دستی":["دستی","Custom"]
+};
+const catLabel=c=>!CATS[c]?c:(S.lang==="en"?CATS[c][1]:CATS[c][0]);
+
+const I18N={
+  fa:{
+    brand:"HomeFit",today:"امروز",plan:"برنامه",prog:"پیشرفت",food:"تغذیه",lib:"بانک حرکات",set:"تنظیمات",
+    now:"امروز",rest:"استراحت",recovery:"ریکاوری",editWeek:"✎ ویرایش هفته",doneEdit:"✓ پایان ویرایش",
+    start:"شروع تمرین",onlyOne:"فقط این حرکت",restDay:"روز استراحت و ریکاوری",
+    restHint:"امروز تمرینی ثبت نشده؛ در صورت تمایل فعالیت یا حرکت مستقل ثبت کنید.",
+    addActivity:"+ ثبت فعالیت غیرتمرینی",nonWoTitle:"فعالیت‌های غیرتمرینی امروز",
+    actPageTitle:"ثبت فعالیت‌های غیرتمرینی و حرکات مستقل",actActivity:"نوع فعالیت / حرکت",actMin:"مدت (دقیقه)",actKcal:"کالری تخمینی",
+    grpGeneral:"فعالیت‌های عمومی",grpLib:"بانک حرکات (جدا از برنامه)",
+    addAnother:"+ افزودن فعالیت دیگر",saveActs:"ثبت همه فعالیت‌ها",
+    searchFood:"جستجو در بانک غذا (رون مرغ، گوشت بدون چربی، پنیر، کلم بروکلی...)",manualPin:"ثبت دستی",
+    noMeals:"هنوز وعده‌ای ثبت نشده است.",needTwo:"حداقل ۲ ثبت برای رسم نمودار لازم است.",
+    weight:"وزن (kg)",height:"قد (cm)",chest:"دور سینه (cm)",hip:"دور باسن (cm)",belly:"دور شکم (cm)",arm:"دور بازو (cm)",thigh:"دور ران (cm)",
+    date:"تاریخ",daysAgo:"روز پیش",todayLbl:"امروز",historyTitle:"تاریخچه ثبت‌ها",
+    dob:"تاریخ تولد",ageLbl:"سن",years:"سال",bdayTitle:"تولدت مبارک! 🎂",
+    bdayQuote:"امیدوارم سال جدیدِ زندگی‌ات پر از سلامتی، قدرت، آرامش و لحظه‌های درخشان باشد.",
+    testBday:"تست افکت تولد",
+    gender:"جنسیت",male:"مرد",female:"زن",muscle:"توده عضلانی",low:"کم",mid:"متوسط",high:"زیاد",
+    bodyForm:"ثبت اندازه‌های بدن و ترکیب بدنی",steps:"قدم‌ها",stepsUnit:"قدم",
+    burned:"کالری کل",baseBurn:"پایه BMR",sleep:"خواب و آب",bed:"خواب",wake:"بیداری",
+    githubRepo:"منبع دریافت آپدیت",openReleases:"بررسی آپدیت",exportJson:"دریافت بکاپ",importJson:"بازیابی بکاپ",
+    checkUpdateNow:"بررسی آپدیت جدید",updAvailableTitle:"آپدیت جدید آماده است",updDownload:"دانلود و نصب آپدیت",
+    updLater:"بعداً",updChecking:"در حال بررسی آپدیت...",updUpToDate:"برنامه به‌روز است.",updError:"خطا در بررسی آپدیت.",
+    updRestart:"نصب و ری‌استارت برنامه",
+    lang:"زبان برنامه",theme:"تم ظاهری",dark:"تیره",light:"روشن",resetPanels:"بازنشانی چیدمان پنل‌ها",save:"ثبت و ذخیره",
+    work:"تمرین",restPhase:"استراحت",next:"بعدی",finish:"پایان تمرین",prev:"قبلی",pause:"توقف",resume:"ادامه",beatOff:"بیت: خاموش",beatOn:"بیت: روشن",
+    form:"فرم حرکت",done:"تکمیل شد",doneOk:"انجام شد ✓",sets:"ست",sec:"ثانیه",restSec:"استراحت",mealsToday:"وعده‌های امروز",
+    loadPresets:"بارگذاری GIFهای پیشنهادی",calTitle:"تقویم حضور و تمرین",calDay:"روزانه",calWeek:"هفتگی",calMonth:"ماهانه",calYear:"سالانه",calDone:"تمرین‌شده",calPartial:"ناقص",calMissed:"انجام‌نشده",calPrev:"قبلی",calNext:"بعدی"
+  },
+  en:{
+    brand:"HomeFit",today:"Today",plan:"Plan",prog:"Progress",food:"Nutrition",lib:"Exercises",set:"Settings",
+    now:"Today",rest:"Rest",recovery:"Recovery",editWeek:"✎ Edit Week",doneEdit:"✓ Done Editing",
+    start:"Start Workout",onlyOne:"This Move Only",restDay:"Rest & Recovery Day",
+    restHint:"No workout scheduled today; log a light activity or standalone move if you wish.",
+    addActivity:"+ Log Non-Workout Activity",nonWoTitle:"Non-Workout Activities Today",
+    actPageTitle:"Log Non-Workout & Standalone Moves",actActivity:"Activity / Exercise",actMin:"Duration (min)",actKcal:"Est. kcal",
+    grpGeneral:"General Activities",grpLib:"Exercise Library (Standalone)",
+    addAnother:"+ Add Another Activity",saveActs:"Save All Activities",
+    searchFood:"Search foods (chicken thigh, lean beef, cheese, broccoli...)",manualPin:"Manual Entry",
+    noMeals:"No meals logged yet.",needTwo:"At least 2 entries are needed for a chart.",
+    weight:"Weight (kg)",height:"Height (cm)",chest:"Chest (cm)",hip:"Hip (cm)",belly:"Belly (cm)",arm:"Arm (cm)",thigh:"Thigh (cm)",
+    date:"Date",daysAgo:"days ago",todayLbl:"Today",historyTitle:"Measurement History",
+    dob:"Birth Date",ageLbl:"Age",years:"yrs",bdayTitle:"Happy Birthday! 🎂",
+    bdayQuote:"Wishing your new year ahead is filled with health, strength, calm, and bright milestones.",
+    testBday:"Preview Birthday FX",
+    gender:"Gender",male:"Male",female:"Female",muscle:"Muscle Mass",low:"Low",mid:"Average",high:"High",
+    bodyForm:"Body Measurements & Composition",steps:"Steps",stepsUnit:"steps",
+    burned:"Total Burn",baseBurn:"Base BMR",sleep:"Sleep & Water",bed:"Bed",wake:"Wake",
+    githubRepo:"Update Source URL",openReleases:"Check Updates",exportJson:"Backup",importJson:"Restore",
+    checkUpdateNow:"Check for Updates",updAvailableTitle:"Update Available",updDownload:"Download & Install",
+    updLater:"Later",updChecking:"Checking for updates...",updUpToDate:"You are up to date.",updError:"Update check failed.",
+    updRestart:"Install & Restart",
+    
+    lang:"Language",theme:"Theme",dark:"Dark",light:"Light",resetPanels:"Reset Panel Order",save:"Save & Log",
+    work:"WORK",restPhase:"REST",next:"Next",finish:"Finish",prev:"Prev",pause:"Pause",resume:"Resume",beatOff:"Beat: Off",beatOn:"Beat: On",
+    form:"Form",done:"Mark Done",doneOk:"Completed ✓",sets:"Sets",sec:"Sec",restSec:"Rest",mealsToday:"Today's Meals",
+    loadPresets:"Load Preset GIFs",calTitle:"Workout Attendance Calendar",calDay:"Daily",calWeek:"Weekly",calMonth:"Monthly",calYear:"Yearly",calDone:"Completed",calPartial:"Partial",calMissed:"Missed",calPrev:"Prev",calNext:"Next"
+  }
+};
+const T=(k,vars={})=>{
+  let s=(I18N[S.lang||"fa"]&&I18N[S.lang||"fa"][k])||I18N.fa[k]||k;
+  Object.keys(vars).forEach(v=>s=s.replace("{"+v+"}",vars[v]));
+  return s;
+};
+
+const NON_WO_ACTS=[
+  {id:"run",fa:"دویدن",en:"Running",met:9.0},
+  {id:"walk",fa:"پیاده‌روی سریع",en:"Brisk Walking",met:4.3},
+  {id:"cycle",fa:"دوچرخه‌سواری",en:"Cycling",met:6.8},
+  {id:"swim",fa:"شنا",en:"Swimming",met:7.0},
+  {id:"yoga",fa:"یوگا",en:"Yoga",met:3.0},
+  {id:"pilates",fa:"پیلاتس",en:"Pilates",met:3.5},
+  {id:"hike",fa:"کوهنوردی",en:"Hiking",met:6.0},
+  {id:"stretch",fa:"کشش و ریکاوری",en:"Stretching / Mobility",met:2.3},
+  {id:"sport",fa:"فوتبال / والیبال",en:"Team Sports",met:7.2}
+];
+
+const GREET_FA=["سلام {name}، آماده شروعی؟","وقت ساختن بهترین نسخه خودته {name}!","هر جلسه یک قدم جلوتر، {name}.","تمرکز بالا، نتیجه ماندگار {name}.","امروز روز درخشش توئه {name}.","ریتم امروزت رو خودت می‌سازی {name}."];
+const GREET_EN=["Hello {name}, ready to train?","Time to build your strongest self, {name}!","One session closer, {name}.","Sharp focus, lasting results, {name}.","Today is your momentum day, {name}.","Set the pace today, {name}."];
+const QUOTES_FA=["انضباط، پلی میان هدف و دستاورد است.","هر تکرار، رأی‌ای است برای آدمی که می‌خواهی بشوی.","استمرار همیشه از شدت می‌برد.","بدنت همان چیزی می‌شود که هر روز تکرار می‌کنی.","مقاومت امروز، قدرت فرداست.","شروع کوچک بهتر از توقف کامل است.","نتایج بزرگ در روزهای بی‌حوصلگی ساخته می‌شوند.","نیازی به کمال نیست؛ فقط ادامه بده.","انضباط یعنی انجام کار درست حتی وقتی حالش را نداری.","هر قطره عرق، حساب پس‌انداز سلامتی توست."];
+const QUOTES_EN=["Discipline is the bridge between goals and accomplishment.","Every rep is a vote for who you are becoming.","Consistency always beats intensity.","Your body reflects what you repeat daily.","Today's resistance is tomorrow's strength.","Small starts beat zero starts.","Big results are forged on low-motivation days.","Aim for continuity, not perfection.","Discipline is doing the right thing off-script.","Every drop of sweat compounds."];
+
+const GIF_PRESETS={
+  catcow:"https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3R0c3J0c2h0c3J0c2h0c3J0c2h0c3J0c2h0c3J0c2h0c3J0/3o7TKtnuHOHHUjR38Y/giphy.gif",
+  push:"https://media.tenor.com/images/7a7d5c2f3f0c8f6e0b7d8e1a2b3c4d5e/tenor.gif",
+  squat:"https://media.tenor.com/images/1f2e3d4c5b6a79887766554433221100/tenor.gif"
+};
+
+const ST=[60,14,60,28,60,55,60,42,62,56,60,74,60,90];
+const up=(p,d)=>p.map((v,i)=>i%2?v-d:v);
+const PU=[20,52,28,58,62,70,28,74,28,90,80,79,98,88],PD=[20,74,28,80,62,82,44,84,28,90,80,85,98,89];
+const SQ=[44,30,50,44,60,66,66,44,80,46,78,66,62,90];
+const E={
+  rope:{n:"طناب‌زنی",en:"Jump Rope",m:"قلب، ساق پا",me:"Cardio, Calves",zone:"legs",met:11.0,h:"روی پنجه بپر، شانه شل و آرنج نزدیک دنده؛ مچ دست را بچرخان.",he:"Bounce on balls of feet, shoulders relaxed, turn from wrists.",s:520,a:[[60,14,60,28,60,55,70,44,78,54,60,74,60,90],up([60,14,60,28,60,55,70,44,78,54,60,74,60,90],9)]},
+  push:{n:"شنا سوئدی",en:"Push-up",m:"سینه، سرشانه، پشت بازو",me:"Chest, Shoulders, Triceps",zone:"chest",met:5.0,h:"کف دست کمی بازتر از شانه، بدن یک خط صاف؛ پایین رفتن ۲ ثانیه.",he:"Hands slightly wider than shoulders, straight plank, 2s lower.",s:1400,a:[PU,PD]},
+  pike:{n:"شنا پایک",en:"Pike Push-up",m:"سرشانه، بالای سینه",me:"Shoulders, Upper Chest",zone:"arms",met:5.5,h:"باسن بالا شبیه V وارونه؛ سر را بین دست‌ها پایین ببر.",he:"Hips high in an inverted V; lower head between hands.",s:1500,a:[[26,72,34,64,62,34,30,78,22,90,78,62,96,90],[30,86,34,78,62,34,44,84,22,90,78,62,96,90]]},
+  dia:{n:"شنا الماسی",en:"Diamond Push-up",m:"پشت بازو، سینه",me:"Triceps, Inner Chest",zone:"arms",met:5.8,h:"دست‌ها زیر سینه به شکل الماس؛ آرنج نزدیک بدن.",he:"Hands in a diamond under chest; elbows tucked.",s:1400,a:[PU,PD]},
+  plank:{n:"پلانک",en:"Plank",m:"شکم، مرکز بدن",me:"Core, Abs",zone:"core",met:3.5,h:"ساعد روی زمین، لگن هم‌سطح شانه و شکم منقبض.",he:"Forearms down, hips level with shoulders, braced core.",s:1800,a:[[20,66,30,72,64,74,30,88,44,88,82,82,100,88],[20,64,30,70,64,70,30,88,44,88,82,80,100,88]]},
+  leg:{n:"بالا آوردن پا",en:"Leg Raises",m:"شکم پایین",me:"Lower Abs",zone:"core",met:4.5,h:"کمر به زمین چسبیده؛ پاها را صاف تا ۹۰ درجه بالا ببر.",he:"Lower back glued to floor; lift straight legs to 90°.",s:1600,a:[[14,84,26,86,56,86,40,88,52,88,76,86,96,86],[14,84,26,86,56,86,40,88,52,88,56,63,56,40]]},
+  squat:{n:"اسکوات",en:"Squat",m:"چهارسر، باسن",me:"Quads, Glutes",zone:"legs",met:5.5,h:"زانو در راستای پنجه؛ باسن را عقب و پایین ببر.",he:"Knees track toes; sit hips back and down.",s:1500,a:[[60,14,60,28,60,55,70,40,82,42,60,74,60,90],SQ]},
+  lunge:{n:"لانج عقب",en:"Reverse Lunge",m:"باسن، چهارسر",me:"Glutes, Quads",zone:"legs",met:5.5,h:"یک قدم به عقب، زانوی جلو عمود بر زمین و تعویض پا.",he:"Step back, front shin vertical, alternate legs.",s:1700,a:[[60,14,60,28,60,55,68,44,62,54,60,74,60,90],[60,30,60,44,60,68,68,58,62,68,76,70,76,90,46,84,36,90]]},
+  bridge:{n:"پل باسن",en:"Glute Bridge",m:"باسن، همسترینگ",me:"Glutes, Hamstrings",zone:"legs",met:4.0,h:"پاشنه نزدیک باسن؛ لگن را بالا ببر و ۱ ثانیه منقبض کن.",he:"Heels near glutes; drive hips up and squeeze 1s.",s:1500,a:[[14,84,26,86,58,86,40,88,52,88,80,68,86,88],[14,84,26,86,58,64,40,88,52,88,82,66,86,88]]},
+  calf:{n:"ساق ایستاده",en:"Calf Raise",m:"ساق پا",me:"Calves",zone:"legs",met:3.2,h:"روی پنجه بالا برو و در اوج مکث کوتاه کن.",he:"Rise onto toes and pause at the top.",s:1300,a:[ST,[60,8,60,22,60,49,60,36,62,50,60,68,64,86]]},
+  sup:{n:"سوپرمن",en:"Superman",m:"کمر، باسن",me:"Lower Back, Glutes",zone:"back",met:3.8,h:"درازکش روی شکم؛ سینه، دست‌ها و ران‌ها را همزمان بالا ببر.",he:"Prone; lift chest, arms, and thighs together.",s:1800,a:[[92,84,72,86,42,86,84,86,100,86,24,86,8,86],[94,72,72,76,42,86,86,72,102,66,24,78,8,72]]},
+  snow:{n:"اسنو انجل معکوس",en:"Reverse Snow Angel",m:"تراپز، پشت شانه",me:"Traps, Rear Delts",zone:"back",met:3.5,h:"دست‌ها را از بالای سر تا کنار ران با انقباض کتف بکش.",he:"Sweep arms overhead to hips squeezing shoulder blades.",s:1800,a:[[92,80,72,84,42,86,82,80,100,76,24,86,8,86],[92,78,72,82,42,86,62,84,48,82,24,86,8,86]]},
+  curl:{n:"جلو بازو با طناب",en:"Rope Curl",m:"جلو بازو، ساعد",me:"Biceps, Forearms",zone:"arms",met:4.2,h:"آرنج را کنار تنه قفل کن و بدون تاب دادن بالا بیاور.",he:"Pin elbows to ribs and curl without swinging.",s:1500,a:[ST,[60,14,60,28,60,55,60,42,72,34,60,74,60,90]]},
+  bwcurl:{n:"جلو بازو ایزومتریک/وزن بدن (میز)",en:"Bodyweight Table Curl",m:"جلو بازو، ساعد",me:"Biceps, Forearms",zone:"arms",met:4.4,h:"زیر لبه میز یا دسته محکم قرار بگیر و با انقباض جلو بازو سینه را بالا بکش.",he:"Grip a sturdy table edge or bar underhand and curl chest up.",s:1500,a:[ST,[60,22,60,34,60,58,68,42,74,48,60,74,60,90]]},
+  bwtri:{n:"پشت بازو با وزن بدن (تایگر بند)",en:"Bodyweight Tricep Extension",m:"پشت بازو، سرشانه",me:"Triceps, Shoulders",zone:"arms",met:5.1,h:"در پلانک ساعد، کف دست‌ها را باز کن و با فشار پشت بازو به پلانک بالا بیا.",he:"From forearm plank, press onto palms using triceps to plank.",s:1500,a:[PU,PD]},
+  bug:{n:"ددباگ",en:"Dead Bug",m:"شکم عمقی",me:"Deep Core",zone:"core",met:3.4,h:"دست و پای مخالف را آرام و کنترل‌شده باز کن.",he:"Extend opposite arm and leg under control.",s:1500,a:[[14,84,26,86,56,86,26,66,26,48,56,62,76,62,76,80,96,86],[14,84,26,86,56,86,26,66,26,48,76,80,96,86,56,62,76,62]]},
+  burp:{n:"برپی",en:"Burpee",m:"تمام بدن، قلب",me:"Full Body, Cardio",zone:"chest",met:8.5,h:"اسکوات، پلانک، بازگشت و پرش نرم.",he:"Squat, plank, return, soft jump.",s:1100,a:[ST,PD,PU,SQ]},
+  mc:{n:"کوهنورد",en:"Mountain Climber",m:"شکم، چربی‌سوزی",me:"Core, Cardio",zone:"core",met:8.0,h:"زانوها را سریع به سمت سینه بکش بدون افت لگن.",he:"Drive knees briskly without hip sag.",s:450,a:[PU,up(PU,12)]},
+  bulg:{n:"اسکوات بلغاری",en:"Bulgarian Split Squat",m:"چهارسر، باسن",me:"Quads, Glutes",zone:"legs",met:6.2,h:"پای عقب روی تکیه‌گاه؛ عمودی پایین و بالا برو.",he:"Rear foot elevated; drop straight down.",s:1700,a:[ST,SQ]},
+  sglb:{n:"پل باسن تک‌پا",en:"Single-Leg Bridge",m:"باسن، همسترینگ",me:"Glutes, Hamstrings",zone:"legs",met:4.6,h:"یک پا بالا؛ لگن را بدون چرخش بالا ببر.",he:"One leg up; press hips level.",s:1700,a:[[14,84,26,86,58,86,40,88,52,88,80,68,86,88],[14,84,26,86,58,64,40,88,52,88,82,66,86,88]]},
+  dec:{n:"شنا دکلاین",en:"Decline Push-up",m:"بالای سینه",me:"Upper Chest",zone:"chest",met:5.8,h:"پاها بالاتر از شانه؛ کنترل کامل در پایین رفتن.",he:"Feet elevated; controlled descent.",s:1500,a:[PU,PD]},
+  wide:{n:"شنا دست باز",en:"Wide Push-up",m:"سینه، سرشانه",me:"Chest, Shoulders",zone:"chest",met:5.2,h:"فاصله دست‌ها بیشتر از عرض شانه برای تمرکز سینه.",he:"Wide hand placement to bias chest.",s:1500,a:[PU,PD]},
+  yt:{n:"بالا آوردن Y و T",en:"Y & T Raises",m:"سرشانه خلفی",me:"Rear Delts",zone:"back",met:3.5,h:"در حالت Y و T مکث کوتاه برای تقویت پشت شانه.",he:"Brief pause in Y and T for rear delts.",s:1900,a:[[92,80,72,84,42,86,86,70,100,60,24,86,8,86],[92,78,72,82,42,86,70,78,64,66,24,86,8,86]]},
+  ropeh:{n:"اینتروال طناب",en:"HIIT Jump Rope",m:"قلب، چربی‌سوزی",me:"Cardio, HIIT",zone:"legs",met:11.8,h:"پرش‌های سریع و کوتاه با تنفس منظم.",he:"Fast, crisp intervals with steady breathing.",s:380,a:[[60,14,60,28,60,55,70,44,78,54,60,74,60,90],up([60,14,60,28,60,55,70,44,78,54,60,74,60,90],11)]},
+  jsquat:{n:"اسکوات پرشی",en:"Jump Squat",m:"چهارسر، توان",me:"Quads, Power",zone:"legs",met:8.0,h:"پرش انفجاری و فرود نرم روی پنجه.",he:"Explosive jump; soft landing on toes.",s:950,a:[SQ,up(SQ,16)]},
+  hpush:{n:"شنا هندریلیز",en:"Hand-Release Push-up",m:"سینه، پشت بازو",me:"Chest, Triceps",zone:"chest",met:5.5,h:"در پایین حرکت کف دست را لحظه‌ای بلند کن.",he:"Lift palms briefly at bottom of rep.",s:1500,a:[PU,PD]},
+  dip:{n:"دیپ روی صندلی",en:"Chair Dip",m:"پشت بازو، سینه",me:"Triceps, Chest",zone:"arms",met:5.0,h:"آرنج را تا ۹۰ درجه خم کن و شانه را به گوش نچسبان.",he:"Lower to ~90°; keep shoulders down.",s:1400,a:[ST,SQ]},
+  sidepl:{n:"پلانک پهلو",en:"Side Plank",m:"مورب شکم",me:"Obliques",zone:"core",met:3.8,h:"لگن را بالا نگه دار و بدن را در یک خط حفظ کن.",he:"Keep hips lifted in a straight line.",s:1800,a:[[20,66,30,72,64,74,30,88,44,88,82,82,100,88],[20,62,30,68,64,68,30,88,44,88,82,78,100,88]]},
+  hollow:{n:"هالو هولد",en:"Hollow Body Hold",m:"شکم عمقی",me:"Core",zone:"core",met:4.0,h:"کمر به زمین چسبیده و شانه کمی بالا.",he:"Lower back pressed down, shoulders slightly up.",s:1800,a:[[14,84,26,86,56,86,40,88,52,88,76,86,96,86],[14,84,26,86,56,74,40,88,52,88,56,70,76,74]]},
+  slunge:{n:"لانج طرفی",en:"Side Lunge",m:"داخلی ران، باسن",me:"Adductors, Glutes",zone:"legs",met:5.3,h:"یک پا به بغل باز شود و باسن عقب برود.",he:"Step laterally and push hips back.",s:1600,a:[ST,SQ]},
+  goodm:{n:"گودمورنینگ بدون وزنه",en:"Bodyweight Good Morning",m:"همسترینگ، کمر",me:"Hamstrings, Back",zone:"back",met:4.2,h:"لولا شدن از لگن با کمر کاملاً صاف.",he:"Hinge at hips with neutral spine.",s:1600,a:[ST,SQ]},
+  wall:{n:"اسکوات دیواری",en:"Wall Sit",m:"چهارسر، استقامت",me:"Quads, Endurance",zone:"legs",met:3.2,h:"ران موازی زمین و پشت چسبیده به دیوار.",he:"Thighs parallel, back against wall.",s:1800,a:[SQ,SQ]},
+  skater:{n:"اسکیتر جامپ",en:"Skater Jumps",m:"باسن، چابکی",me:"Glutes, Agility",zone:"legs",met:7.8,h:"پرش جانبی کنترل‌شده با حفظ تعادل.",he:"Controlled lateral bounds with balance.",s:900,a:[[60,14,60,28,60,55,70,44,78,54,60,74,60,90],[68,24,68,38,66,62,76,52,84,60,64,78,52,90]]},
+  catcow:{n:"کشش گربه-گاو",en:"Cat-Cow Stretch",m:"ستون فقرات، کمر",me:"Spine, Lower Back",zone:"back",met:2.3,h:"روی چهار دست‌وپا، دم با گودی کمر و بازدم با قوس پشت.",he:"On all fours, inhale arch back, exhale round spine.",s:2200,a:[PU,PD]},
+  childpose:{n:"ژست کودک (کشش کمر)",en:"Child's Pose",m:"کمر، شانه، لگن",me:"Lower Back, Shoulders, Hips",zone:"back",met:2.0,h:"باسن روی پاشنه، دست‌ها کشیده رو به جلو و نفس عمیق.",he:"Hips on heels, arms extended forward, breathe deeply.",s:2600,a:[[14,84,26,86,58,86,40,88,52,88,80,68,86,88],[14,84,26,86,58,84,40,88,52,88,82,66,86,88]]},
+  hamstretch:{n:"کشش همسترینگ ایستاده",en:"Standing Hamstring Stretch",m:"همسترینگ، پشت ران",me:"Hamstrings, Posterior Chain",zone:"legs",met:2.2,h:"یک پا جلو و صاف، با کمر صاف از لگن کمی خم شو.",he:"One leg straight forward, hinge slightly from hips with flat back.",s:2400,a:[ST,SQ]},
+  quadstretch:{n:"کشش چهارسر ران",en:"Standing Quad Stretch",m:"چهارسر ران، جلوی پا",me:"Quads, Hip Flexors",zone:"legs",met:2.2,h:"مچ پا را پشت به سمت باسن بکش و زانوها را کنار هم نگه دار.",he:"Pull ankle toward glute keeping knees aligned.",s:2400,a:[ST,ST]},
+  cheststretch:{n:"کشش سینه و شانه",en:"Chest & Shoulder Stretch",m:"سینه، سرشانه جلو",me:"Chest, Front Delts",zone:"chest",met:2.1,h:"دست‌ها را پشت کمر قفل کن و قفسه سینه را آرام باز کن.",he:"Clasp hands behind back and gently open chest.",s:2400,a:[ST,ST]},
+  hipstretch:{n:"کشش خم‌کننده لگن",en:"Hip Flexor Stretch",m:"لگن، کشاله ران",me:"Hip Flexors, Groin",zone:"legs",met:2.3,h:"در وضعیت لانج کم‌ارتفاع، لگن را آرام به جلو هدایت کن.",he:"In a low lunge, gently shift hips forward.",s:2400,a:[ST,SQ]},
+  highk:{n:"زانو بلند درجا",en:"High Knees",m:"قلب، شکم",me:"Cardio, Core",zone:"core",met:8.2,h:"زانوها را تا سطح لگن بالا ببر.",he:"Drive knees to hip height.",s:420,a:[ST,up(ST,14)]}
+};
+const exName=id=>!E[id]?id:(S.lang==="en"?E[id].en:E[id].n);
+const exMus=id=>!E[id]?"":(S.lang==="en"?E[id].me:E[id].m);
+const exHint=id=>!E[id]?"":(S.lang==="en"?E[id].he:E[id].h);
+
+const DEFAULT_DAYS=[
+  {t:"روز ۱: Push A (سینه/سرشانه)",te:"Day 1: Push A",s:"حجم سینه، سرشانه جلو و پشت بازو",e:["push","wide","dia","bwtri","plank"]},
+  {t:"روز ۲: Pull & Rear (پشت/بازو)",te:"Day 2: Pull & Rear",s:"زنجیره خلفی، کتف و جلو بازو بدون کش",e:["sup","snow","yt","bwcurl","bug"]},
+  {t:"روز ۳: Legs & Glutes (پا/باسن)",te:"Day 3: Legs & Glutes",s:"چهارسر، همسترینگ، باسن و ساق",e:["bulg","lunge","sglb","calf","ropeh"]},
+  {t:"روز ۴: Full Body A (قدرت و تعادل)",te:"Day 4: Full Body A",s:"ترکیب علمی بالاتنه، پایین‌تنه و کور",e:["squat","pike","bridge","bwtri","mc"]},
+  {t:"روز ۵: Upper & Conditioning",te:"Day 5: Upper & Conditioning",s:"تحمل بالاتنه، پشت و اینتروال",e:["dec","hpush","snow","bwcurl","burp"]},
+  {t:"روز ۶: Full Body B (متابولیک/کور)",te:"Day 6: Full Body B",s:"فول‌بادی تکمیلی با ریکاوری فعال",e:["slunge","goodm","dip","hollow","highk"]}
+];
+const dayTitle=D=>!D?"":(S.lang==="en"?(D.te||D.t):D.t);
+
+const FD=[
+  ["کلم بروکلی","Broccoli",34,2.8,6.6,.4,"سبزیجات",100],["خیار","Cucumber",15,.7,3.6,.1,"سبزیجات",150],["گوجه فرنگی","Tomato",18,.9,3.9,.2,"سبزیجات",150],
+  ["اسفناج خام","Raw Spinach",23,2.9,3.6,.4,"سبزیجات",100],["هویج","Carrot",41,.9,9.6,.2,"سبزیجات",120],["فلفل دلمه‌ای","Bell Pepper",31,1,6,.3,"سبزیجات",120],
+  ["کاهو","Lettuce",15,1.4,2.9,.2,"سبزیجات",100],["کدو سبز","Zucchini",17,1.2,3.1,.3,"سبزیجات",150],["قارچ","Mushrooms",22,3.1,3.3,.3,"سبزیجات",100],
+  ["لوبیا چیتی پخته","Cooked Pinto Beans",143,9,25.9,1.1,"حبوبات",100],["لوبیا قرمز پخته","Cooked Kidney Beans",127,8.7,22.8,.5,"حبوبات",100],["نخود پخته","Cooked Chickpeas",164,8.9,27.4,2.6,"حبوبات",100],
+  ["عدسی پخته","Lentil Stew",116,9,20,.4,"حبوبات",200],["گوشت بدون چربی","Lean Beef",175,27,0,6.5,"پروتئین",100],["گوشت با چربی","Fatty Beef",310,22,0,25,"پروتئین",100],
+  ["رون مرغ پخته","Chicken Thigh",209,26,0,10.9,"پروتئین",120],["سینه مرغ پخته","Chicken Breast",165,31,0,3.6,"پروتئین",120],["تخم‌مرغ کامل","Whole Egg",155,13,1.1,11,"پروتئین",50],
+  ["سفیده تخم‌مرغ","Egg White",52,11,.7,.2,"پروتئین",100],["تن ماهی در آب","Tuna in Water",116,26,0,1,"پروتئین",120],["ماهی سالمون","Salmon",208,20,0,13,"پروتئین",150],
+  ["برگر ۱۰۰ گرمی","Beef Burger (100g)",265,17,22,12,"غذا",100],["برنج پخته","Cooked Rice",130,2.7,28,.3,"غذا",150],["قورمه‌سبزی","Ghormeh Sabzi",130,8,6,8,"غذا",250],
+  ["عدس‌پلو","Lentil Rice",150,5,26,3,"غذا",250],["کره بادام‌زمینی","Peanut Butter",588,25,20,50,"آجیل",16],["گردو","Walnuts",654,15,14,65,"آجیل",30],
+  ["بادام","Almonds",579,21,22,50,"آجیل",30],["شیر پروتئینی","Protein Milk",68,6,4.8,2.2,"لبنیات",250],["ماست یونانی","Greek Yogurt",59,10,3.6,.4,"لبنیات",170],
+  ["ماست کم‌چرب","Low-Fat Yogurt",50,4.5,6.5,1,"لبنیات",200],["شیر","Milk",61,3.2,4.8,3.3,"لبنیات",250],["پنیر سفید","Feta / White Cheese",264,14,4,21,"لبنیات",40],
+  ["پنیر چدار / پیتزا","Cheddar / Pizza Cheese",403,25,1.3,33,"لبنیات",30],["پنیر خامه‌ای","Cream Cheese",342,6,4.1,34,"لبنیات",30],["پنیر کاتیج","Cottage Cheese",98,11,3.4,4.3,"لبنیات",150],
+  ["سیریال","Cereal",460,25,58,12,"غلات",100],["جو دوسر","Oats",389,17,66,7,"غلات",60],["نان سنگک","Sangak Bread",250,8,52,1,"نان",80],
+  ["نان لواش","Lavash Bread",275,9,57,1.2,"نان",80],["نان بربری","Barbari Bread",270,9,54,2,"نان",90],["نان تست سبوس‌دار","Whole Wheat Toast",247,13,41,3.4,"نان",60],
+  ["سیب","Apple",52,.3,14,.2,"میوه",150],["موز","Banana",89,1.1,23,.3,"میوه",120],["پرتقال","Orange",47,.9,12,.1,"میوه",150],
+  ["نارنگی","Tangerine",53,.8,13,.3,"میوه",100],["انگور","Grapes",69,.7,18,.2,"میوه",120],["کیوی","Kiwi",61,1.1,15,.5,"میوه",80],
+  ["توت‌فرنگی","Strawberry",32,.7,7.7,.3,"میوه",120],["انار","Pomegranate",83,1.7,19,1.2,"میوه",150],["خرما","Dates",277,1.8,75,.2,"میوه",30],
+  ["هندوانه","Watermelon",30,.6,7.6,.2,"میوه",200],["آووکادو","Avocado",160,2,8.5,15,"میوه",100]
+];
+const foodName=f=>S.lang==="en"?(f.en||f.n):f.n;
+
+const APP_VER="13.6.3";
+const K="homefit_apple_v13_6";
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const td=()=>ymd(new Date());
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!Array.isArray(S.w)||!S.w.length){S={start:td(),cur:0,done:{},w:[{id:1,d:td(),ts:Date.now(),w:82,chest:"",hip:"",b:"",a:"",t:""}]}}
+S.days=Array.isArray(S.days)&&S.days.length?S.days:JSON.parse(JSON.stringify(DEFAULT_DAYS));
+S.sch=Array.isArray(S.sch)&&S.sch.length===7?S.sch:[0,1,2,3,4,5,"r"];
+S.cfg=S.cfg||{};S.meals=S.meals||{};S.foods=S.foods||[];
+S.water=S.water||{};S.steps=S.steps||{};S.activities=S.activities||{};S.media=S.media||{};
+S.sleep=S.sleep||{bed:"23:30",wake:"07:00"};
+S.theme=S.theme||"dark";S.lang=S.lang||"fa";
+S.gender=S.gender||"male";S.dob=S.dob||"2002-06-15";S.height=S.height||174;S.muscle=S.muscle||"mid";
+S.repo=S.repo||"https://github.com/Alrzhm/homefit/releases";
+
+const $=s=>document.querySelector(s);
+function delPlanEx(dayIdx,exIdx,el){
+  const D=S.days&&S.days[dayIdx];
+  if(!D||!Array.isArray(D.e))return;
+  if(exIdx<0||exIdx>=D.e.length)return;
+  const commit=()=>{
+    const next=D.e.slice();
+    next.splice(exIdx,1);
+    D.e=next;
+    save();
+    render(false);
+  };
+  const row=el&&el.closest?el.closest(".pr"):null;
+  if(row){row.classList.add("removing");setTimeout(commit,170);}
+  else commit();
+}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const cf=id=>Object.assign(id==="rope"?{sets:1,work:180,rest:0}:{sets:3,work:40,rest:20},S.cfg[id]);
+let tab="today",SEL=null,edW=false,dr=null,foodQ="",foodCat="همه",bdayPreview=false;
+
+function calcAge(dobStr){
+  if(!dobStr)return 24;
+  const b=new Date(dobStr+"T00:00:00"),n=new Date();
+  if(Number.isNaN(b.getTime()))return 24;
+  let age=n.getFullYear()-b.getFullYear();
+  const m=n.getMonth()-b.getMonth();
+  if(m<0||(m===0&&n.getDate()<b.getDate()))age--;
+  return Math.max(1,age);
+}
+function isBirthdayToday(){
+  if(bdayPreview)return true;
+  if(!S.dob)return false;
+  const p=S.dob.split("-");
+  if(p.length!==3)return false;
+  const n=new Date();
+  return (+p[1]===n.getMonth()+1)&&(+p[2]===n.getDate());
+}
+function spawnBalloons(){
+  const layer=$("#balloons");
+  if(!layer)return;
+  if(!isBirthdayToday()){layer.innerHTML="";return;}
+  if(layer.childElementCount)return;
+  const colors=["#ff6b4a","#ff4572","#4cd98b","#38bdf8","#facc15","#a78bfa"];
+  for(let i=0;i<18;i++){
+    const el=document.createElement("div");
+    el.className="balloon";
+    el.style.left=(4+Math.random()*92)+"%";
+    el.style.background=colors[i%colors.length];
+    el.style.setProperty("--dur",(6.5+Math.random()*5.5)+"s");
+    el.style.setProperty("--drift",((Math.random()-.5)*70)+"px");
+    el.style.animationDelay=(Math.random()*2.5)+"s";
+    layer.appendChild(el);
+  }
+}
+
+function avatarSvg(gender){
+  if(gender==="female"){
+    return `<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#3b2648"/><path d="M14 56c0-13 8-22 18-22s18 9 18 22z" fill="#ff7597"/><circle cx="32" cy="27" r="12" fill="#f2c4a2"/><path d="M18 29c0-13 6-20 14-20s14 7 14 20c0 6-2 12-4 15-2-7-4-11-10-12-6 1-8 5-10 12-2-3-4-9-4-15z" fill="#2b192e"/></svg>`;
+  }
+  return `<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#1e2942"/><path d="M12 56c2-12 9-20 20-20s18 8 20 20z" fill="#ff6b4a"/><circle cx="32" cy="27" r="11.5" fill="#e9b896"/><path d="M20 25c1-9 6-14 12-14s11 5 12 14c-4-3-8-4-12-4s-8 1-12 4z" fill="#191d2b"/></svg>`;
+}
+
+function applyMeta(){
+  const isEn=S.lang==="en";
+  document.documentElement.lang=isEn?"en":"fa";
+  document.documentElement.dir=isEn?"ltr":"rtl";
+  document.documentElement.dataset.theme=S.theme||"dark";
+  document.title=T("brand");
+}
+
+function renderNav(){
+  const items=[["today",T("today")],["plan",T("plan")],["prog",T("prog")],["food",T("food")],["lib",T("lib")],["set",T("set")]];
+  $("#nav").innerHTML=`
+    <div class="brand">${T("brand")}</div>
+    <div class="prof"><div class="av">${avatarSvg(S.gender)}</div><div><b>${S.name||(S.lang==="en"?"Alireza":"علیرضا")}</b></div></div>
+    ${items.map(([k,lbl])=>`<button data-t="${k}" class="${tab===k?"on":""}" onclick="tab='${k}';render()"><span>${lbl}</span></button>`).join("")}
+    <div class="nf">
+      <button class="ghost" onclick="checkForUpdates(true)">${T("openReleases")}</button>
+      <div id="navUpdStatus" class="mut" style="font-size:11.5px"></div>
+      <div class="mut">v${(typeof APP_VER!=="undefined"?APP_VER:"13.6.3")} · Apple Glass</div>
+    </div>`;
+}
+
+function todayIdx(){return (new Date().getDay()+1)%7}
+let lastSyncedDay=td();
+function syncDayRollover(){
+  const nowDay=td();
+  if(nowDay!==lastSyncedDay){lastSyncedDay=nowDay;SEL=null;Object.keys(S.done||{}).forEach(k=>{});}
+}
+function dateOf(i){const d=new Date();d.setDate(d.getDate()-todayIdx()+i);return ymd(d)}
+const selDate=()=>dateOf(SEL??todayIdx());
+const dk=d=>selDate()+"|"+d;
+const allFoods=()=>[...FD.map(x=>({n:x[0],en:x[1],k:x[2],p:x[3],c:x[4],f:x[5],cat:x[6],defG:x[7]||100})),...S.foods];
+function foodTot(){
+  const r=[0,0,0,0];
+  (S.meals[td()]||[]).forEach(e=>e.b.forEach((x,i)=>r[i]+=x*e.g/100));
+  return{k:Math.round(r[0]),p:Math.round(r[1]),c:Math.round(r[2]),f:Math.round(r[3])};
+}
+function calcBmr(){
+  const L=S.w[S.w.length-1],w=+L.w||80,h=+(S.height||L.h||174),a=calcAge(S.dob);
+  return Math.round(10*w+6.25*h-5*a+(S.gender==="female"?-161:5));
+}
+function calcBurnStats(doneCount){
+  const L=S.w[S.w.length-1],w=+L.w||80,st=S.steps[td()]||0;
+  const act=(S.activities[td()]||[]).reduce((s,a)=>s+(+a.kcal||0),0);
+  const wo=Math.round(doneCount*42*(w/80));
+  const walk=Math.round(st*0.04*(w/80));
+  const bmr=calcBmr();
+  return{bmr,wo,walk,act,total:bmr+wo+walk+act};
+}
+
+function render(animate=true){
+  syncDayRollover();applyMeta();renderNav();
+  const views={today:vToday,plan:vPlan,prog:vProg,food:vFood,lib:vLib,set:vSet};
+  const appEl=$("#app");
+  appEl.innerHTML=views[tab]();
+  if(animate){appEl.classList.remove("view-enter");void appEl.offsetWidth;appEl.classList.add("view-enter");}
+  spawnBalloons();
+  if(tab==="today"){
+    const sc=S.sch[SEL??todayIdx()];
+    if(typeof sc==="number"){
+      const D=S.days[sc]||S.days[0];
+      D.e.forEach(id=>{const el=document.getElementById("m_"+id);if(el&&E[id])mountMedia(el,id)});
+    }
+  }
+  if(tab==="lib"){Object.keys(E).forEach(id=>{const el=document.getElementById("m_"+id);if(el)mountMedia(el,id)})}
+}
+
+function vToday(){
+  const ti=todayIdx(),sel=SEL??ti,sc=S.sch[sel],isRest=typeof sc!=="number";
+  const d=isRest?S.cur:sc,D=S.days[d]||S.days[0],dn=(S.done[dk(d)]||S.done[td()+'|'+d]||{});
+  const doneCount=D.e.filter(x=>dn[x]).length,pct=D.e.length?Math.round(doneCount/D.e.length*100):0;
+  const next=D.e.find(id=>!dn[id])||D.e[0];
+  const Tfood=foodTot(),water=S.water[td()]||0,stepsVal=S.steps[td()]||0,burn=calcBurnStats(doneCount);
+  const WN=S.lang==="en"?["Sat","Sun","Mon","Tue","Wed","Thu","Fri"]:["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
+  const daySeed=Math.floor(Date.now()/864e5);
+  const greetArr=S.lang==="en"?GREET_EN:GREET_FA;
+  const quoteArr=S.lang==="en"?QUOTES_EN:QUOTES_FA;
+  const gText=greetArr[daySeed%greetArr.length].replace("{name}",S.name||(S.lang==="en"?"Alireza":"علیرضا"));
+  const qText=quoteArr[daySeed%quoteArr.length];
+
+  const panels={
+    wo:{
+      title:isRest?T("restDay"):dayTitle(D),
+      body:isRest
+        ?`<div class="mut">${T("restHint")}</div><button class="pri" onclick="openActivityModal()">${T("addActivity")}</button>`
+        :`<div><div class="big-num">${pct}% <small>${doneCount}/${D.e.length}</small></div><div class="bar" style="margin:6px 0 8px"><i style="width:${pct}%"></i></div></div><div class="stack"><button class="pri" style="width:100%" onclick="play(${d})">${T("start")}</button><button style="width:100%" onclick="play(${d},'${next}')">${T("onlyOne")}</button></div>`
+    },
+    food:{
+      title:T("food"),
+      body:`<div><div class="big-num">${Tfood.k} <small>kcal</small></div><div class="mut">P ${Tfood.p}g · C ${Tfood.c}g · F ${Tfood.f}g</div></div><button style="width:100%" onclick="tab='food';render()">${T("food")}</button>`
+    },
+    burn:{
+      title:T("burned"),
+      body:`<div><div class="big-num">${burn.total} <small>kcal</small></div><div class="mut">${T("baseBurn")}: ${burn.bmr}</div></div><div class="mut">WO +${burn.wo} · ${S.lang==="en"?"Walk":"گام"} +${burn.walk}</div>`
+    },
+    steps:{
+      title:T("steps"),
+      body:`<div><div class="big-num">${stepsVal} <small>${T("stepsUnit")}</small></div></div><div class="row"><button style="flex:1" onclick="addSteps(1000)">+1000</button><button style="flex:1" onclick="addSteps(2500)">+2500</button><input type="number" style="width:74px;padding:6px" value="${stepsVal}" onchange="S.steps[td()]=Math.max(0,+this.value||0);save();render()"></div>`
+    },
+    sleep:{
+      title:T("sleep"),
+      body:`<div class="row"><label class="mut" style="flex:1">${T("bed")}<input type="time" value="${S.sleep.bed}" onchange="S.sleep.bed=this.value;save()"></label><label class="mut" style="flex:1">${T("wake")}<input type="time" value="${S.sleep.wake}" onchange="S.sleep.wake=this.value;save()"></label></div><div class="water-box"><span>💧 <b>${water}</b></span><div class="row"><button class="chip" onclick="wat(1)">+1</button><button class="chip" onclick="wat(-1)">-1</button></div></div>`
+    }
+  };
+  const ord=(S.order||Object.keys(panels)).filter(k=>panels[k]);
+  Object.keys(panels).forEach(k=>{if(!ord.includes(k))ord.push(k)});
+  const acts=S.activities[td()]||[];
+  const bdayHtml=isBirthdayToday()
+    ?`<div class="bday-banner"><div><b>${T("bdayTitle")}</b><div class="mut">${T("bdayQuote")}</div></div><button class="chip" onclick="bdayPreview=false;render()">✕</button></div>`
+    :"";
+
+  return `
+    ${bdayHtml}
+    <h1>${gText}</h1>
+    <div class="qt">«${qText}»</div>
+    <div class="wk-bar"><button class="chip" style="margin-inline-start:auto" onclick="edW=!edW;render()">${edW?T("doneEdit"):T("editWeek")}</button></div>
+    <div class="wk">${S.sch.map((v,i)=>{
+      const lbl=typeof v==="number"?(S.days[v]?dayTitle(S.days[v]).split(":")[0]:"Day"):v==="r"?T("recovery"):T("rest");
+      if(edW){
+        return `<div class="wd ${i===sel?"on":""} ${i===ti?"td":""}">${i===ti?`<em>${T("now")}</em>`:""}<b>${WN[i]}</b><select onchange="S.sch[i]=this.value==='n'||this.value==='r'?this.value:+this.value;save();render()"><option value="n" ${v==="n"?"selected":""}>${T("rest")}</option><option value="r" ${v==="r"?"selected":""}>${T("recovery")}</option>${S.days.map((x,k)=>`<option value="${k}" ${v===k?"selected":""}>${dayTitle(x)}</option>`).join("")}</select></div>`;
+      }
+      return `<button class="wd ${i===sel?"on":""} ${i===ti?"td":""}" onclick="SEL=${i};render()">${i===ti?`<em>${T("now")}</em>`:""}<b>${WN[i]}</b><span class="mut">${lbl}</span></button>`;
+    }).join("")}</div>
+    <div class="pg">${ord.map(k=>`<div class="pn" data-p="${k}" draggable="true" ondragstart="dr='${k}'" ondragover="event.preventDefault()" ondrop="dropP('${k}')"><div class="card"><div class="pn-head"><h2>${panels[k].title}</h2><span class="hd" title="Drag">⠿</span></div>${panels[k].body}</div></div>`).join("")}</div>
+    ${acts.length?`<div class="card" style="margin-bottom:14px"><div class="pn-head"><h2>${T("nonWoTitle")}</h2><button class="chip" onclick="openActivityModal()">${T("addActivity")}</button></div>${acts.map((a,i)=>`<div class="pr"><div class="t"><b>${a.title}</b> · <span class="mut">${a.minutes||30} min · ${a.kcal} kcal</span></div><button onclick="S.activities[td()].splice(${i},1);save();render()">✕</button></div>`).join("")}</div>`:""}
+    ${isRest?"":`<div class="xs">${D.e.map(id=>{const o=dn[id],c=cf(id);return `<div class="xc ${o?"dn":""}"><div id="m_${id}" class="fig" onclick="info('${id}')"></div><b>${exName(id)}</b><div class="mut">${exMus(id)}</div><div class="qe"><label>${T("sets")}<input type="number" min="1" value="${c.sets}" onchange="qe('${id}','sets',this.value)"></label><label>${T("sec")}<input type="number" min="1" value="${c.work}" onchange="qe('${id}','work',this.value)"></label><label>${T("restSec")}<input type="number" min="0" value="${c.rest}" onchange="qe('${id}','rest',this.value)"></label></div><div class="row"><button class="chip" style="flex:1" onclick="info('${id}')">${T("form")}</button><button class="ib" onclick="play(${d},'${id}')"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button></div><button class="done-btn ${o?"on":""}" onclick="tick(${d},'${id}',${!o})">${o?T("doneOk"):T("done")}</button></div>`}).join("")}</div>`}
+  `;
+}
+
+let draftActs=[];
+function getActMeta(key){
+  if(key.startsWith("lib:")){
+    const id=key.slice(4),x=E[id];
+    if(x)return{title:exName(id),met:x.met||4.5};
+  }
+  const a=NON_WO_ACTS.find(x=>x.id===key)||NON_WO_ACTS[1];
+  return{title:S.lang==="en"?a.en:a.fa,met:a.met};
+}
+function estActKcal(key,minutes){
+  const m=getActMeta(key);
+  const w=+(S.w[S.w.length-1]?.w)||80;
+  return Math.max(1,Math.round((m.met*w*(Math.max(1,+minutes||1)/60))));
+}
+function openActivityModal(){
+  draftActs=[{actId:"lib:plank",minutes:5,kcal:estActKcal("lib:plank",5)}];
+  const p=$("#pl");p.className="info open";p.onclick=e=>{if(e.target===p)closeP()};
+  renderActivityModal();
+}
+function renderActivityModal(){
+  const p=$("#pl");
+  const genOpts=NON_WO_ACTS.map(a=>`<option value="${a.id}">${S.lang==="en"?a.en:a.fa}</option>`).join("");
+  const libOpts=Object.keys(E).map(id=>`<option value="lib:${id}">${exName(id)} (MET ${E[id].met||4.5})</option>`).join("");
+  p.innerHTML=`<div class="card" style="max-width:760px;width:100%;max-height:88vh;overflow:auto">
+    <div class="pn-head" style="margin-bottom:12px"><h2>${T("actPageTitle")}</h2><button class="danger" onclick="closeP()">✕</button></div>
+    <div id="actRows">${draftActs.map((r,i)=>{
+      const selHtml=`<optgroup label="${T("grpGeneral")}">${genOpts.replace(`value="${r.actId}"`,`value="${r.actId}" selected`)}</optgroup><optgroup label="${T("grpLib")}">${libOpts.replace(`value="${r.actId}"`,`value="${r.actId}" selected`)}</optgroup>`;
+      return `<div class="act-row">
+        <label class="mut">${T("actActivity")}<select onchange="draftActs[${i}].actId=this.value;draftActs[${i}].kcal=estActKcal(this.value,draftActs[${i}].minutes);renderActivityModal()">${selHtml}</select></label>
+        <label class="mut">${T("actMin")}<input type="number" min="1" value="${r.minutes}" oninput="draftActs[${i}].minutes=Math.max(1,+this.value||1);draftActs[${i}].kcal=estActKcal(draftActs[${i}].actId,draftActs[${i}].minutes);renderActivityModal()"></label>
+        <label class="mut">${T("actKcal")}<input type="number" min="0" value="${r.kcal}" oninput="draftActs[${i}].kcal=Math.max(0,+this.value||0)"></label>
+        ${draftActs.length>1?`<button class="danger" onclick="draftActs.splice(${i},1);renderActivityModal()">✕</button>`:`<span></span>`}
+      </div>`;
+    }).join("")}</div>
+    <div class="row" style="margin-top:10px">
+      <button class="chip" onclick="draftActs.push({actId:'walk',minutes:30,kcal:estActKcal('walk',30)});renderActivityModal()">${T("addAnother")}</button>
+      <button class="pri" style="margin-inline-start:auto" onclick="saveActivitiesModal()">${T("saveActs")}</button>
+    </div>
+  </div>`;
+}
+function saveActivitiesModal(){
+  S.activities[td()]=S.activities[td()]||[];
+  draftActs.forEach(r=>{
+    const m=getActMeta(r.actId);
+    S.activities[td()].push({title:m.title,minutes:+r.minutes||5,kcal:+r.kcal||0});
+  });
+  save();closeP();
+window.addEventListener("error", function(e){
+  var app = document.getElementById("app");
+  if(app && !app.innerHTML.trim()){
+    app.innerHTML = '<div class="card" style="margin:24px"><h2>خطای اجرا در رابط کاربری</h2><pre style="white-space:pre-wrap;direction:ltr;text-align:left">' + (e.message || e) + '</pre></div>';
+  }
+});
+
+
+let updState={checking:false,available:null,downloading:false,percent:0,downloaded:false,error:""};
+function openUpdateModal(){
+  const p=$("#pl");p.className="info open";p.onclick=e=>{if(e.target===p&&!updState.downloading)closeP()};
+  renderUpdateModal();
+}
+function renderUpdateModal(){
+  const p=$("#pl");
+  if(!p.classList.contains("open"))return;
+  const info=updState.available;
+  let body="";
+  if(updState.checking){
+    body=`<div class="mut" style="padding:12px 0">${T("updChecking")}</div>`;
+  }else if(updState.error){
+    body=`<div style="color:#ff6b7a;margin:10px 0">${updState.error}</div><div class="row"><button class="pri" onclick="checkForUpdates(true)">${T("checkUpdateNow")}</button><button onclick="closeP()">${T("updLater")}</button></div>`;
+  }else if(updState.downloaded){
+    body=`<p>${S.lang==="en"?"Update downloaded and ready to install.":"آپدیت دانلود شد و آماده نصب است."}</p><div class="row"><button class="pri" onclick="installDownloadedUpdate()">${T("updRestart")}</button><button onclick="closeP()">${T("updLater")}</button></div>`;
+  }else if(updState.downloading){
+    body=`<p>${S.lang==="en"?"Downloading update...":"در حال دانلود آپدیت..."} <b>${Math.round(updState.percent)}%</b></p><div class="bar" style="height:10px;margin:10px 0 14px"><i style="width:${Math.min(100,Math.max(0,updState.percent))}%"></i></div>`;
+  }else if(info){
+    body=`<p>${S.lang==="en"?"New version":"نسخه جدید"} <b>${info.version}</b> ${S.lang==="en"?"is available.":"در دسترس است."}</p><div class="row"><button class="pri" onclick="startUpdateDownload()">${T("updDownload")}</button><button onclick="closeP()">${T("updLater")}</button></div>`;
+  }else{
+    body=`<p>${T("updUpToDate")}</p><button class="pri" onclick="closeP()">OK</button>`;
+  }
+  p.innerHTML=`<div class="card" style="max-width:460px;width:100%;padding:22px"><div class="pn-head"><h2>${T("updAvailableTitle")}</h2>${!updState.downloading?`<button class="danger" onclick="closeP()">✕</button>`:""}</div>${body}</div>`;
+}
+function compareVer(a,b){
+  const pa=(a||"0").replace(/^v/i,"").split(".").map(n=>parseInt(n,10)||0);
+  const pb=(b||"0").replace(/^v/i,"").split(".").map(n=>parseInt(n,10)||0);
+  for(let i=0;i<Math.max(pa.length,pb.length);i++){
+    const d=(pa[i]||0)-(pb[i]||0);
+    if(d!==0)return d;
+  }
+  return 0;
+}
+async function checkForUpdates(interactive=false){
+  updState={checking:true,available:null,downloading:false,percent:0,downloaded:false,error:""};
+  const st=$("#navUpdStatus");if(st)st.textContent=T("updChecking");
+  if(interactive)openUpdateModal();
+  try{
+    if(window.homefit && typeof window.homefit.checkForUpdates==="function"){
+      const res=await window.homefit.checkForUpdates();
+      updState.checking=false;
+      if(res && res.error)updState.error=res.error;
+      else if(res && res.available)updState.available=res;
+      if(st)st.textContent=updState.available?`v${updState.available.version}`:"";
+      if(interactive || updState.available)openUpdateModal();
+      return;
+    }
+    const repoUrl=(S.repo||"").replace(/\/releases\/?$/,"");
+    const apiUrl=repoUrl.includes("github.com/")?repoUrl.replace("https://github.com/","https://api.github.com/repos/")+"/releases/latest":"";
+    if(!apiUrl)throw new Error("Invalid update URL");
+    const r=await fetch(apiUrl,{cache:"no-store"});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const data=await r.json();
+    const tag=(data.tag_name||"").replace(/^v/i,"");
+    updState.checking=false;
+    if(tag && compareVer(tag,APP_VER)>0){
+      updState.available={version:tag,url:data.html_url||S.repo};
+      if(st)st.textContent=`v${tag}`;
+      openUpdateModal();
+    }else{
+      if(st)st.textContent="";
+      if(interactive)renderUpdateModal();
+    }
+  }catch(e){
+    updState.checking=false;
+    updState.error=T("updError");
+    if(st)st.textContent="";
+    if(interactive)renderUpdateModal();
+  }
+}
+function startUpdateDownload(){
+  if(window.homefit && typeof window.homefit.downloadUpdate==="function"){
+    updState.downloading=true;updState.percent=0;renderUpdateModal();
+    window.homefit.downloadUpdate();
+    return;
+  }
+  if(updState.available && updState.available.url)window.open(updState.available.url,"_blank");
+  closeP();
+}
+function installDownloadedUpdate(){
+  if(window.homefit && typeof window.homefit.installUpdate==="function"){
+    window.homefit.installUpdate();
+  }
+}
+if(window.homefit && typeof window.homefit.onUpdateEvent==="function"){
+  window.homefit.onUpdateEvent((ev)=>{
+    if(!ev)return;
+    if(ev.type==="available"){updState.checking=false;updState.available=ev;openUpdateModal();}
+    else if(ev.type==="progress"){updState.downloading=true;updState.percent=ev.percent||0;renderUpdateModal();}
+    else if(ev.type==="downloaded"){updState.downloading=false;updState.downloaded=true;updState.percent=100;renderUpdateModal();}
+    else if(ev.type==="error"){updState.downloading=false;updState.checking=false;updState.error=ev.message||T("updError");renderUpdateModal();}
+  });
+}
+setInterval(()=>checkForUpdates(false), 60*60*1000);
+setTimeout(()=>checkForUpdates(false), 4000);
+
+render();
+}
+
+function dropP(to){if(!dr||dr===to)return;const o=S.order||["wo","food","burn","steps","sleep"];o.splice(o.indexOf(dr),1);o.splice(o.indexOf(to),0,dr);S.order=o;dr=null;save();render()}
+function wat(v){S.water[td()]=Math.max(0,(S.water[td()]||0)+v);save();render(false);const el=document.querySelector('[data-p="sleep"] .water-box');if(el){el.classList.remove('widget-soft-pulse');void el.offsetWidth;el.classList.add('widget-soft-pulse');}}
+function addSteps(n){S.steps[td()]=(S.steps[td()]||0)+n;save();render(false);const el=document.querySelector('[data-p="steps"] .card');if(el){el.classList.remove('widget-soft-pulse');void el.offsetWidth;el.classList.add('widget-soft-pulse');}}
+function qe(id,k,v){S.cfg[id]=Object.assign({},cf(id),{[k]:Math.max(k==="rest"?0:1,+v||0)});save()}
+function tick(d,id,v){const k=dk(d);S.done[k]=S.done[k]||{};if(v)S.done[k][id]=1;else delete S.done[k][id];save();render()}
+
+let dragEx=null;
+function onExDragStart(dayIdx,exIdx,el){dragEx={dayIdx,exIdx};el.classList.add("dragging")}
+function onExDragEnd(el){el.classList.remove("dragging");document.querySelectorAll(".pr.drag-over").forEach(x=>x.classList.remove("drag-over"))}
+function onExDragOver(e,el){e.preventDefault();document.querySelectorAll(".pr.drag-over").forEach(x=>{if(x!==el)x.classList.remove("drag-over")});el.classList.add("drag-over")}
+function onExDrop(e,dayIdx,toIdx){
+  e.preventDefault();
+  document.querySelectorAll(".pr.drag-over").forEach(x=>x.classList.remove("drag-over"));
+  if(!dragEx||dragEx.dayIdx!==dayIdx||dragEx.exIdx===toIdx){dragEx=null;return}
+  const arr=S.days[dayIdx].e;
+  const [moved]=arr.splice(dragEx.exIdx,1);
+  arr.splice(toIdx,0,moved);
+  dragEx=null;save();render(false);
+}
+function vPlan(){
+  return `<h1>${T("plan")}</h1><div class="row" style="margin:12px 0"><button class="pri" onclick="S.days.push({t:'روز '+(S.days.length+1)+': تمرینی',te:'Day '+(S.days.length+1)+': Workout',s:'تمام بدن',e:['push','squat','plank']});save();render()">+ ${T("plan")}</button></div>
+  <div class="grid2">${S.days.map((D,i)=>`<div class="card"><div class="row" style="margin-bottom:8px"><input value="${dayTitle(D)}" onchange="if(S.lang==='en')S.days[${i}].te=this.value;else S.days[${i}].t=this.value;save()">${S.days.length>1?`<button class="danger" onclick="S.days.splice(${i},1);save();render()">✕</button>`:""}</div>${D.e.map((id,idx)=>`<div class="pr drag-item" draggable="true" ondragstart="onExDragStart(${i},${idx},this)" ondragend="onExDragEnd(this)" ondragover="onExDragOver(event,this)" ondrop="onExDrop(event,${i},${idx})"><div class="t"><span class="hd" style="margin-inline-end:6px">⠿</span><b>${exName(id)}</b></div><button onclick="info('${id}')" title="${T("form")}">👁</button><button class="danger" onclick="event.stopPropagation();delPlanEx(${i},${idx})">✕</button></div>`).join("")}<select style="margin-top:8px" onchange="if(this.value){S.days[${i}].e.push(this.value);save();render()}"><option value="">+ ${T("lib")}</option>${Object.keys(E).map(k=>`<option value="${k}">${exName(k)}</option>`).join("")}</select></div>`).join("")}</div>`;
+}
+
+function vFood(){
+  const tot=foodTot(),cats=Object.keys(CATS);
+  const list=allFoods().filter(f=>(foodCat==="همه"||f.cat===foodCat)&&(!foodQ||f.n.toLowerCase().includes(foodQ.toLowerCase())||(f.en||"").toLowerCase().includes(foodQ.toLowerCase())));
+  const meals=S.meals[td()]||[];
+  return `<h1>${T("food")}</h1>
+    <div class="stats"><div class="card st"><b>${tot.k}</b><span class="mut">kcal</span></div><div class="card st"><b>${tot.p}g</b><span class="mut">Protein</span></div><div class="card st"><b>${tot.c}g</b><span class="mut">Carbs</span></div><div class="card st"><b>${tot.f}g</b><span class="mut">Fat</span></div></div>
+    <div class="card">
+      <div class="row"><input value="${foodQ}" placeholder="${T("searchFood")}" oninput="foodQ=this.value;render()"><select style="width:165px" onchange="foodCat=this.value;render()">${cats.map(c=>`<option value="${c}" ${foodCat===c?"selected":""}>${catLabel(c)}</option>`).join("")}</select></div>
+      <div class="food-results">${list.map(f=>`<button class="fi" onclick="quickAddFood('${f.n}',${f.defG})"><div><b>${foodName(f)}</b><div class="mut">${catLabel(f.cat)} · ${f.k} kcal/100g · ${f.defG}g</div></div><span>+</span></button>`).join("")}</div>
+    </div>
+    <div class="grid2"><div class="card"><h2>${T("manualPin")}</h2><div class="fgrid"><label>Name<input id="mn"></label><label>Grams<input id="mg" type="number" value="100"></label><label>kcal/100g<input id="mk" type="number" value="150"></label><label>Protein<input id="mp" type="number" value="10"></label><label>Carbs<input id="mc" type="number" value="15"></label><label>Fat<input id="mf" type="number" value="5"></label></div><button class="pri" style="width:100%;margin-top:10px" onclick="addManualFood()">${T("save")}</button></div>
+    <div class="card"><h2>${T("mealsToday")}</h2>${meals.length?meals.map((e,i)=>{const totalK=Math.round(e.b[0]*e.g/100);return `<div class="pr"><div class="t"><b>${e.n}</b><div class="mut">${Math.round(e.b[0])} kcal/100g</div></div><div class="meal-stack"><label>g<input type="number" value="${e.g}" onchange="editMealGrams(${i},this.value)"></label><label>kcal<input type="number" value="${totalK}" onchange="editMealKcal(${i},this.value)"></label></div><button onclick="S.meals[td()].splice(${i},1);save();render()">✕</button></div>`}).join("") : `<div class="mut">${T("noMeals")}</div>`}</div></div>`;
+}
+function quickAddFood(name,g){const f=allFoods().find(x=>x.n===name);if(!f)return;S.meals[td()]=S.meals[td()]||[];S.meals[td()].push({n:foodName(f),g,b:[f.k,f.p,f.c,f.f]});save();render()}
+function editMealGrams(i,g){const m=(S.meals[td()]||[])[i];if(!m)return;m.g=Math.max(1,+g||100);save();render()}
+function editMealKcal(i,totalK){const m=(S.meals[td()]||[])[i];if(!m)return;const g=Math.max(1,+m.g||100);m.b[0]=Math.max(0,(+totalK||0)*100/g);save();render()}
+function addManualFood(){const n=($("#mn").value||"").trim();if(!n)return;const g=+$("#mg").value||100,k=+$("#mk").value||0,p=+$("#mp").value||0,c=+$("#mc").value||0,f=+$("#mf").value||0;S.foods.push({n,en:n,k,p,c,f,cat:"دستی",defG:g});S.meals[td()]=S.meals[td()]||[];S.meals[td()].push({n,g,b:[k,p,c,f]});save();render()}
+
+function bmiAnalysis(bmi,muscle,hip,height,belly){
+  const stageEn=bmi<18.5?"Underweight":bmi<25?"Normal":bmi<30?"Overweight":"Obesity";
+  const stageFa=bmi<18.5?"کم‌وزن":bmi<25?"نرمال":bmi<30?"اضافه‌وزن":"چاقی";
+  const whtr=belly&&height?(+belly/+height):null;
+  const bhr=belly&&hip?(+belly/+hip):null;
+  let formFa="متعادل",formEn="Balanced";
+  if(bmi>=25 && muscle==="high" && (!whtr||whtr<0.55)){formFa="عضلانی / ورزشکاری (BMI بالا به دلیل عضله، نه الزاماً چاقی)";formEn="Athletic / Muscular (High BMI driven by muscle, not necessarily obesity)"}
+  else if(bmi>=25 && muscle!=="high"){formFa="مازاد چربی / نیاز به کاهش درصد چربی و تمرین مقاومتی";formEn="Higher body fat / Focus on fat loss & resistance training"}
+  else if(bmi<18.5 && muscle==="low"){formFa="لاغر با عضله کم / نیاز به کالری مثبت و تمرین قدرتی";formEn="Lean / Low muscle mass; focus on surplus & strength"}
+  else if(muscle==="high"){formFa="خوش‌فرم و عضلانی";formEn="Fit & Muscular"}
+  const ratios=[];
+  if(whtr)ratios.push(`WHtR: ${whtr.toFixed(2)}`);
+  if(bhr)ratios.push(`Belly/Hip: ${bhr.toFixed(2)}`);
+  return{stage:S.lang==="en"?stageEn:stageFa,form:S.lang==="en"?formEn:formFa,ratios:ratios.join(" · ")};
+}
+function daysDiff(dStr){
+  const a=new Date(dStr+"T00:00:00"),b=new Date(td()+"T00:00:00");
+  return Math.max(0,Math.round((b-a)/864e5));
+}
+function emaSeries(vals,alpha=0.45){
+  if(!vals.length)return[];
+  const out=[vals[0]];
+  for(let i=1;i<vals.length;i++)out.push(alpha*vals[i]+(1-alpha)*out[i-1]);
+  return out;
+}
+
+
+let calMode="month",calOffset=0;
+function dayWorkoutStatus(dateStr){
+  const dObj=new Date(dateStr+"T00:00:00");
+  const wIdx=(dObj.getDay()+1)%7;
+  const sc=S.sch[wIdx];
+  let totalDone=0,totalEx=0,actKcal=0;
+  Object.keys(S.done||{}).forEach(k=>{
+    if(k.startsWith(dateStr+"|")){
+      const dayIdx=+k.split("|")[1];
+      const D=S.days[dayIdx];
+      const dn=S.done[k]||{};
+      const c=Object.keys(dn).length;
+      totalDone+=c;
+      if(D&&Array.isArray(D.e))totalEx=Math.max(totalEx,D.e.length);
+    }
+  });
+  actKcal=(S.activities&&S.activities[dateStr]||[]).reduce((s,a)=>s+(+a.kcal||0),0);
+  if(totalDone>0 && (!totalEx || totalDone>=totalEx))return{st:"done",done:totalDone,total:totalEx,actKcal};
+  if(totalDone>0 || actKcal>0)return{st:"partial",done:totalDone,total:totalEx,actKcal};
+  if(typeof sc==="number" && dateStr<=td())return{st:"missed",done:0,total:(S.days[sc]?.e?.length||0),actKcal:0};
+  return{st:"rest",done:0,total:0,actKcal:0};
+}
+function renderCalendarCard(){
+  const isEn=S.lang==="en";
+  const wLabels=isEn?["Sat","Sun","Mon","Tue","Wed","Thu","Fri"]:["ش","ی","د","س","چ","پ","ج"];
+  const mNames=isEn?["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]:["ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"];
+  const base=new Date();
+  let body="",heading="";
+  if(calMode==="day"){
+    const d=new Date(base);d.setDate(d.getDate()+calOffset);
+    const ds=ymd(d),info=dayWorkoutStatus(ds);
+    heading=ds;
+    const badge=info.st==="done"?`✅ ${T("calDone")}`:info.st==="partial"?`🟠 ${T("calPartial")}`:info.st==="missed"?`❌ ${T("calMissed")}`:`💤 ${T("rest")}`;
+    body=`<div class="cal-cell ${info.st==="done"?"done":info.st==="partial"?"partial":info.st==="missed"?"missed":""}" style="min-height:92px"><b>${ds}</b><div style="font-size:15px">${badge}</div><div class="mut">${info.done}/${info.total||info.done} ${T("done")} · ${info.actKcal} kcal</div></div>`;
+  }else if(calMode==="week"){
+    const start=new Date(base);
+    const ti=(base.getDay()+1)%7;
+    start.setDate(base.getDate()-ti+calOffset*7);
+    const end=new Date(start);end.setDate(start.getDate()+6);
+    heading=`${ymd(start)} → ${ymd(end)}`;
+    let cells="";
+    for(let i=0;i<7;i++){
+      const cur=new Date(start);cur.setDate(start.getDate()+i);
+      const ds=ymd(cur),info=dayWorkoutStatus(ds);
+      const cls=info.st==="done"?"done":info.st==="partial"?"partial":info.st==="missed"?"missed":"";
+      const ico=info.st==="done"?"✅":info.st==="partial"?"🟠":info.st==="missed"?"❌":"—";
+      cells+=`<div class="cal-cell ${cls} ${ds===td()?"today-c":""}"><div><b>${wLabels[i]}</b> <span class="mut">${ds.slice(5)}</span></div><div>${ico} ${info.done}</div></div>`;
+    }
+    body=`<div class="cal-grid-7">${cells}</div>`;
+  }else if(calMode==="month"){
+    const y=base.getFullYear(),m=base.getMonth()+calOffset;
+    const first=new Date(y,m,1),last=new Date(y,m+1,0);
+    heading=`${mNames[first.getMonth()]} ${first.getFullYear()}`;
+    const pad=(first.getDay()+1)%7;
+    let cells=wLabels.map(w=>`<div class="mut" style="text-align:center;font-weight:700">${w}</div>`).join("");
+    for(let p=0;p<pad;p++)cells+=`<div></div>`;
+    for(let day=1;day<=last.getDate();day++){
+      const cur=new Date(first.getFullYear(),first.getMonth(),day);
+      const ds=ymd(cur),info=dayWorkoutStatus(ds);
+      const cls=info.st==="done"?"done":info.st==="partial"?"partial":info.st==="missed"?"missed":"";
+      const ico=info.st==="done"?"✅":info.st==="partial"?"🟠":info.st==="missed"?"❌":"";
+      cells+=`<div class="cal-cell ${cls} ${ds===td()?"today-c":""}"><b>${day}</b><span>${ico}</span></div>`;
+    }
+    body=`<div class="cal-grid-7">${cells}</div>`;
+  }else{
+    const yr=base.getFullYear()+calOffset;
+    heading=`${yr}`;
+    let cards="";
+    for(let m=0;m<12;m++){
+      const daysInM=new Date(yr,m+1,0).getDate();
+      let doneDays=0,partialDays=0;
+      for(let day=1;day<=daysInM;day++){
+        const ds=yr+"-"+String(m+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+        const st=dayWorkoutStatus(ds).st;
+        if(st==="done")doneDays++;
+        else if(st==="partial")partialDays++;
+      }
+      cards+=`<div class="cal-mcard"><b>${mNames[m]}</b><div class="mut" style="margin-top:4px">✅ ${doneDays} ${isEn?"days":"روز"} · 🟠 ${partialDays}</div><div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,Math.round(doneDays/daysInM*100))}%"></i></div></div>`;
+    }
+    body=`<div class="cal-grid-12">${cards}</div>`;
+  }
+  return `<div class="card" style="margin-top:14px">
+    <div class="cal-toolbar">
+      <h2>${T("calTitle")}</h2>
+      <div class="row">
+        <button class="chip ${calMode==="day"?"pri":""}" onclick="calMode='day';calOffset=0;render()">${T("calDay")}</button>
+        <button class="chip ${calMode==="week"?"pri":""}" onclick="calMode='week';calOffset=0;render()">${T("calWeek")}</button>
+        <button class="chip ${calMode==="month"?"pri":""}" onclick="calMode='month';calOffset=0;render()">${T("calMonth")}</button>
+        <button class="chip ${calMode==="year"?"pri":""}" onclick="calMode='year';calOffset=0;render()">${T("calYear")}</button>
+      </div>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <button class="chip" onclick="calOffset--;render()">◀ ${T("calPrev")}</button>
+      <b>${heading}</b>
+      <button class="chip" onclick="calOffset++;render()">${T("calNext")} ▶</button>
+    </div>
+    ${body}
+    <div class="row mut" style="margin-top:10px;gap:14px">
+      <span><i class="cal-dot" style="background:var(--ok)"></i>${T("calDone")}</span>
+      <span><i class="cal-dot" style="background:var(--ac)"></i>${T("calPartial")}</span>
+      <span><i class="cal-dot" style="background:#ff6b7a"></i>${T("calMissed")}</span>
+    </div>
+  </div>`;
+}
+
+function vProg(){
+  const L=S.w[S.w.length-1],h=+(S.height||L.h||174)/100,bmi=+(L.w/(h*h)).toFixed(1),bmr=calcBmr();
+  const infoB=bmiAnalysis(bmi,S.muscle||"mid",L.hip,S.height||L.h||174,L.b);
+  const line=(key,label,unit)=>{
+    const pts=S.w.filter(x=>x[key]!==undefined&&x[key]!=="").map((x,idx)=>({d:x.d||td(),ts:x.ts||idx,v:+x[key]}));
+    if(pts.length<2)return `<div class="card"><h2>${label}</h2><div class="mut">${T("needTwo")} (${pts.length}/2)</div></div>`;
+    const W=560,H=190,pl=44,pr=18,pt=18,pb=30;
+    const t0=new Date(pts[0].d+"T00:00:00").getTime();
+    const times=pts.map((q,i)=>Math.max(0,(new Date(q.d+"T00:00:00").getTime()-t0)/864e5)+i*0.35);
+    const tSpan=Math.max(1,times[times.length-1]-times[0]);
+    const vals=pts.map(q=>q.v);
+    const rawMin=Math.min(...vals),rawMax=Math.max(...vals);
+    const pad=Math.max(0.5,(rawMax-rawMin)*0.18);
+    const mn=rawMin-pad,mx=rawMax+pad;
+    const xOf=t=>pl+((t-times[0])/tSpan)*(W-pl-pr);
+    const yOf=v=>pt+(1-(v-mn)/(mx-mn))*(H-pt-pb);
+    const coords=pts.map((q,i)=>[xOf(times[i]),yOf(q.v)]);
+    const ema=emaSeries(vals);
+    const emaPts=ema.map((v,i)=>`${xOf(times[i]).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ");
+    const gridYs=[0,0.5,1].map(f=>{
+      const y=pt+f*(H-pt-pb);
+      const val=(mx-f*(mx-mn)).toFixed(1);
+      return `<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W-pr}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,.1)" stroke-dasharray="3 3"/><text x="${pl-6}" y="${(y+4).toFixed(1)}" fill="var(--mut)" font-size="10" text-anchor="end">${val}</text>`;
+    }).join("");
+    const firstLbl=pts[0].d.slice(5),midLbl=pts[Math.floor(pts.length/2)].d.slice(5),lastLbl=pts[pts.length-1].d.slice(5);
+    const delta=(pts[pts.length-1].v-pts[0].v);
+    const deltaStr=(delta>0?"+":"")+delta.toFixed(1)+" "+unit;
+    return `<div class="card">
+      <div class="pn-head"><h2>${label}</h2><span class="mut">${deltaStr} · EMA</span></div>
+      <svg class="ch" viewBox="0 0 ${W} ${H}">
+        ${gridYs}
+        <polyline points="${emaPts}" fill="none" stroke="var(--ok)" stroke-width="2" stroke-dasharray="5 4" opacity=".9"/>
+        <polyline points="${coords.map(c=>c[0].toFixed(1)+","+c[1].toFixed(1)).join(" ")}" fill="none" stroke="var(--ac)" stroke-width="2.6"/>
+        ${coords.map((c,i)=>`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="4" fill="var(--ac2)" stroke="#fff" stroke-width="1.2"/><text x="${c[0].toFixed(1)}" y="${(c[1]-8).toFixed(1)}" fill="var(--ink)" font-size="10" text-anchor="middle">${pts[i].v}</text>`).join("")}
+        <text x="${pl}" y="${H-8}" fill="var(--mut)" font-size="10" text-anchor="start">${firstLbl}</text>
+        <text x="${(pl+W-pr)/2}" y="${H-8}" fill="var(--mut)" font-size="10" text-anchor="middle">${midLbl}</text>
+        <text x="${W-pr}" y="${H-8}" fill="var(--mut)" font-size="10" text-anchor="end">${lastLbl}</text>
+      </svg>
+    </div>`;
+  };
+  const hist=[...S.w].reverse().map((x,ri)=>{
+    const idx=S.w.length-1-ri;
+    const dd=daysDiff(x.d||td());
+    const ageLbl=dd===0?T("todayLbl"):`${dd} ${T("daysAgo")}`;
+    return `<div class="pr"><div class="t"><b>${x.d||td()}</b> <span class="mut">(${ageLbl})</span><div class="mut">W: ${x.w}kg · Chest: ${x.chest||"—"} · Hip: ${x.hip||"—"} · Belly: ${x.b||"—"} · Arm: ${x.a||"—"} · Thigh: ${x.t||"—"}</div></div><button class="danger" onclick="S.w.splice(${idx},1);if(!S.w.length)S.w.push({d:td(),w:82,chest:'',hip:'',b:'',a:'',t:''});save();render()">✕</button></div>`;
+  }).join("");
+  return `<h1>${T("prog")}</h1>
+    <div class="stats"><div class="card st"><b>${bmi}</b><span class="mut">${infoB.stage}</span></div><div class="card st"><b>${bmr}</b><span class="mut">${T("baseBurn")}</span></div><div class="card st"><b>${L.w} kg</b><span class="mut">${T("weight")}</span></div><div class="card st"><b>${L.hip||"—"} cm</b><span class="mut">${T("hip")}</span></div></div>
+    <div class="card"><h2>${T("bodyForm")}</h2>
+      <div class="fgrid">
+        <label>${T("date")}<input id="fd" type="date" value="${td()}"></label>
+        <label>${T("weight")}<input id="fw" type="number" step="0.1" value="${L.w}"></label>
+        <label>${T("chest")}<input id="fchest" type="number" step="0.5" value="${L.chest||""}"></label>
+        <label>${T("hip")}<input id="fhip" type="number" step="0.5" value="${L.hip||""}"></label>
+        <label>${T("belly")}<input id="fb" type="number" step="0.5" value="${L.b||""}"></label>
+        <label>${T("arm")}<input id="fa" type="number" step="0.5" value="${L.a||""}"></label>
+        <label>${T("thigh")}<input id="ft" type="number" step="0.5" value="${L.t||""}"></label>
+        <label>${T("muscle")}<select onchange="S.muscle=this.value;save();render()"><option value="low" ${S.muscle==="low"?"selected":""}>${T("low")}</option><option value="mid" ${S.muscle==="mid"?"selected":""}>${T("mid")}</option><option value="high" ${S.muscle==="high"?"selected":""}>${T("high")}</option></select></label>
+      </div>
+      <div class="insight"><b>${S.lang==="en"?"Body Composition Assessment":"تحلیل وضعیت بدن"}:</b> ${infoB.form}${infoB.ratios?` · <span class="mut">${infoB.ratios}</span>`:""}</div>
+      <button class="pri" style="margin-top:12px" onclick="saveBody()">${T("save")}</button>
+    </div>
+    <div class="grid2">${line("w",T("weight"),"kg")}${line("chest",T("chest"),"cm")}${line("hip",T("hip"),"cm")}${line("b",T("belly"),"cm")}${line("a",T("arm"),"cm")}${line("t",T("thigh"),"cm")}</div>
+    ${renderCalendarCard()}<div class="card" style="margin-top:14px"><h2>${T("historyTitle")}</h2>${hist}</div>`;
+}
+function saveBody(){
+  const d=$("#fd").value||td();
+  const o={d,ts:Date.now(),w:+$("#fw").value||82,chest:$("#fchest").value,hip:$("#fhip").value,b:$("#fb").value,a:$("#fa").value,t:$("#ft").value};
+  S.w.push(o);
+  S.w.sort((a,b)=>(a.d||"").localeCompare(b.d||"")||(a.ts||0)-(b.ts||0));
+  save();render();
+}
+
+function vLib(){
+  return `<h1>${T("lib")}</h1><div class="row" style="margin:10px 0 14px"><button class="chip" onclick="Object.assign(S.media,GIF_PRESETS);save();render()">${T("loadPresets")}</button></div>
+  <div class="xs">${Object.keys(E).map(id=>`<div class="xc"><div id="m_${id}" class="fig" onclick="info('${id}')"></div><b>${exName(id)}</b><div class="mut">${exMus(id)}</div><label class="mut" style="font-size:11.5px">GIF/Video URL<input value="${S.media[id]||""}" placeholder="https://.../move.gif" onchange="S.media[id]=this.value.trim();save();render()"></label></div>`).join("")}</div>`;
+}
+
+function vSet(){
+  const ageNow=calcAge(S.dob);
+  const lblName=S.lang==="en"?"Name":"نام";
+  return `<h1>${T("set")}</h1><div class="card" style="padding:22px"><div class="fgrid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+    <label style="font-size:13.5px;gap:6px">${lblName}<input style="padding:12px 14px;font-size:15px" value="${S.name||(S.lang==="en"?"Alireza":"علیرضا")}" onchange="S.name=this.value;save();render()"></label>
+    <label style="font-size:13.5px;gap:6px">${T("dob")} (${T("ageLbl")}: ${ageNow} ${T("years")})<input style="padding:12px 14px;font-size:15px" type="date" value="${S.dob||"2002-06-15"}" onchange="S.dob=this.value;save();render()"></label>
+    <label style="font-size:13.5px;gap:6px">${T("height")}<input style="padding:12px 14px;font-size:15px" type="number" min="100" max="240" value="${S.height||174}" onchange="S.height=+this.value||174;save();render()"></label>
+    <label style="font-size:13.5px;gap:6px">${T("gender")}<select style="padding:12px 14px;font-size:15px" onchange="S.gender=this.value;save();render()"><option value="male" ${S.gender==="male"?"selected":""}>${T("male")}</option><option value="female" ${S.gender==="female"?"selected":""}>${T("female")}</option></select></label>
+    <label style="font-size:13.5px;gap:6px">${T("muscle")}<select style="padding:12px 14px;font-size:15px" onchange="S.muscle=this.value;save();render()"><option value="low" ${S.muscle==="low"?"selected":""}>${T("low")}</option><option value="mid" ${S.muscle==="mid"?"selected":""}>${T("mid")}</option><option value="high" ${S.muscle==="high"?"selected":""}>${T("high")}</option></select></label>
+    <label style="font-size:13.5px;gap:6px">${T("lang")}<select style="padding:12px 14px;font-size:15px" onchange="S.lang=this.value;save();render()"><option value="fa" ${S.lang==="fa"?"selected":""}>فارسی</option><option value="en" ${S.lang==="en"?"selected":""}>English</option></select></label>
+    <label style="font-size:13.5px;gap:6px">${T("theme")}<select style="padding:12px 14px;font-size:15px" onchange="S.theme=this.value;save();render()"><option value="dark" ${S.theme==="dark"?"selected":""}>${T("dark")}</option><option value="light" ${S.theme==="light"?"selected":""}>${T("light")}</option></select></label>
+    <label style="grid-column:1/-1;font-size:13.5px;gap:6px">${T("githubRepo")}<input style="padding:12px 14px;font-size:15px" value="${S.repo}" onchange="S.repo=this.value.trim();save()"></label>
+  </div><div class="row" style="margin-top:18px;gap:10px">
+    <button class="pri" style="padding:11px 16px" onclick="checkForUpdates(true)">${T("checkUpdateNow")}</button>
+    <button style="padding:11px 16px" onclick="S.order=null;save();render()">${T("resetPanels")}</button>
+    <button style="padding:11px 16px" onclick="expJson()">${T("exportJson")}</button>
+    <label class="chip" style="margin:0;padding:11px 16px">${T("importJson")}<input type="file" accept=".json,application/json" style="display:none" onchange="impJson(this)"></label>
+  </div></div>`;
+}
+function expJson(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="homefit-"+td()+".json";a.click()}
+function impJson(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(o&&o.w){S=o;save();render()}})}
+
+// ---------- انیمیشن حرکت‌ها (بازطراحی‌شده): بدن با لباس، سایه‌روشن، عضله‌ی هدف، وسایل صحنه
+const norm=p=>p.length===18?p:[...p,p[10],p[11],p[12],p[13]];
+const SQH=[44,40,50,52,62,72,56,76,66,90,78,72,62,90],JUP=[60,2,60,16,60,43,68,28,78,22,60,62,60,76];
+const PO={
+  hpush:[PU,PD,[20,74,28,80,62,82,44,84,28,84,80,85,98,89],PD],
+  dec:[[20,50,28,56,62,64,28,72,28,90,82,68,100,72],[20,72,28,78,62,76,44,84,28,90,82,72,100,72]],
+  dip:[[40,34,36,46,45,66,33,55,31,64,70,72,92,88],[40,44,37,56,45,75,27,59,31,64,70,79,92,88]],
+  wall:[[36,16,36,30,36,60,44,42,54,54,62,60,62,90],[36,17,36,31,36,61,44,43,54,55,62,61,62,90]],
+  skater:[[70,26,66,38,58,60,78,48,86,54,64,76,64,90,46,76,40,84],[48,26,52,38,60,60,40,48,34,56,56,76,56,90,74,74,82,82]],
+  highk:[[60,14,60,28,60,55,54,40,48,48,72,52,70,68,58,74,58,90],[60,14,60,28,60,55,66,40,72,32,60,74,60,90,72,52,70,68]],
+  jsquat:[SQ,JUP],
+  slunge:[[60,14,60,28,60,55,68,44,62,54,60,74,60,90],[70,32,64,44,54,64,72,52,80,58,72,72,74,90,42,78,30,90]],
+  goodm:[[60,14,60,28,60,55,68,24,60,16,60,74,60,90],[90,54,80,52,46,56,76,44,88,48,48,74,46,90]],
+  hollow:[[18,72,28,76,58,86,18,70,6,68,80,80,104,72],[16,80,26,82,58,86,14,78,4,76,82,84,106,80]],
+  sidepl:[[18,56,28,62,64,74,28,82,40,86,82,80,100,88],[18,58,28,64,64,82,28,82,40,86,82,84,100,88]],
+  bulg:[[60,14,60,28,60,55,68,44,62,54,60,74,60,90,42,72,28,66],[60,30,60,44,60,68,68,58,62,68,76,70,76,90,42,78,28,66]],
+  sglb:[[14,84,26,86,58,86,40,88,52,88,80,68,86,88,72,68,92,56],[14,84,26,86,58,64,40,88,52,88,82,66,86,88,78,50,98,36]],
+  burp:[ST,SQH,PU,SQH],
+  mc:[[20,52,28,58,62,70,28,74,28,90,48,70,58,86,98,88,100,88],[20,52,28,58,62,70,28,74,28,90,80,79,98,88,48,70,58,86]]
+};
+const PRP={dec:["chair",96,76,22],bulg:["chair",8,70,28],dip:["chair",8,67,30],wall:["wall"],rope:["rope"],ropeh:["rope"]};
+const HLM={rope:"ls",ropeh:"ls",push:"tu",wide:"tu",dia:"u",hpush:"tu",dec:"tu",pike:"u",plank:"t",sidepl:"t",leg:"tl",hollow:"t",bug:"t",squat:"lg",lunge:"lg",slunge:"lg",bulg:"lg",jsquat:"lgs",wall:"l",skater:"lg",highk:"tl",bridge:"g",sglb:"g",goodm:"g",calf:"s",sup:"tg",snow:"tu",yt:"tu",curl:"uf",dip:"u",burp:"tlg",mc:"tl"};
+const IO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{e.target._v=e.isIntersecting})):null;
+
+function drawFigure(el,id,badge){
+  const x=E[id],hl=HLM[id]||({legs:"lg",chest:"tu",arms:"uf",core:"t",back:"tg"})[x.zone]||"";
+  const poses=(PO[id]||x.a).map(norm),ms=x.s,N=poses.length,F=S.gender==="female";
+  const SK=F?"#f2c4a2":"#e9b896",SD=F?"#d9a583":"#c99a78",TP=F?"#ec4899":"#3b82f6",SH="#1e2a4a",RD="#ff5a3c",HR=F?"#3b1d2e":"#1a1c28",hi=k=>hl.includes(k);
+  // قطعه‌ها: ["s",مفصل۱,مفصل۲,ضخامت,رنگ,کسر,"",dx,dy,پرچم] یا ["c",مفصل,شعاع,رنگ,پرچم]
+  const P=[
+    ["s",1,3,8,SD,1,"",-3,1,"n"],["s",3,4,6.8,SD,1,"",-3,1,"n"],
+    ["s",2,7,10.5,SD],["s",2,7,12.5,SH,.5],["s",7,8,8,SD],["c",8,4.5,"#dfe4f0"],
+    ["s",2,5,11.5,SK],["s",2,5,13.5,SH,.55],["s",5,6,9,SK],["c",6,4.7,"#f1f4fb"],
+    ["c",2,8,SH],
+    ["s",1,2,17,TP],["s",1,0,5,SK],
+    ["s",1,3,8.5,SK],["s",3,4,7,SK],["c",4,3.5,SK]
+  ];
+  if(id==="curl")P.unshift(["s",4,6,1.6,"#f5d36b",1,"",0,0,"n"]);
+  if(hi("l"))P.push(["s",2,5,11.5,RD,1,"",0,0,"ov"],["s",2,7,10.5,RD,1,"",0,0,"ov"]);
+  if(hi("s"))P.push(["s",5,6,9,RD,1,"",0,0,"ov"],["s",7,8,8,RD,1,"",0,0,"ov"]);
+  if(hi("t"))P.push(["s",1,2,17,RD,1,"",0,0,"ov"]);
+  if(hi("u"))P.push(["s",1,3,8.5,RD,1,"",0,0,"ov"],["c",1,5.6,RD,"ov"]);
+  if(hi("f"))P.push(["s",3,4,7,RD,1,"",0,0,"ov"]);
+  if(hi("g"))P.push(["c",2,8.4,RD,"ov"]);
+  P.push(["hb"]);if(F)P.push(["pt"]);P.push(["c",0,6.7,SK],["hc"],["e"]);
+  const pr=PRP[id]||[],chair=(cx,cy,w)=>`<rect x="${cx}" y="${cy}" width="${w}" height="3.4" rx="1.6" fill="#9a8a76"/><rect x="${cx+2}" y="${cy+3.4}" width="2.6" height="${92-cy-3.4}" fill="#7d6e5c"/><rect x="${cx+w-4.6}" y="${cy+3.4}" width="2.6" height="${92-cy-3.4}" fill="#7d6e5c"/>`;
+  let props="";
+  if(pr[0]==="chair")props=chair(pr[1],pr[2],pr[3]);
+  else if(pr[0]==="wall")props=`<rect x="22" y="2" width="4" height="90" rx="1.5" fill="#64748b" opacity=".75"/>`;
+  else if(pr[0]==="rope")props=`<ellipse class="rp" cx="64" cy="46" rx="26" ry="44" fill="none" stroke="#f5d36b" stroke-width="1.6" stroke-dasharray="44 16" stroke-linecap="round"/>`;
+  let h=`${badge}<svg viewBox="0 0 160 100"><rect x="8" y="90.5" width="144" height="4.5" rx="2.2" fill="#7c5cff" opacity=".34"/><g transform="translate(20 0)"><ellipse cx="60" cy="91.5" rx="42" ry="2.4" fill="#000" opacity=".3"/>${props}<g fill="none" stroke-linecap="round" stroke-linejoin="round">`;
+  P.forEach((p,i)=>{
+    if(p[0]==="s"){
+      const ov=p[9]==="ov",no=p[9]==="n";
+      if(!ov&&!no)h+=`<path data-p="${i}" stroke="#0b1020" stroke-opacity=".38" stroke-width="${p[3]+2.4}"/>`;
+      h+=`<path data-p="${i}" stroke="${p[4]}" stroke-width="${p[3]}"${ov?' opacity=".74"':""}/>`;
+    }else if(p[0]==="c")h+=`<circle data-p="${i}" r="${p[2]}" fill="${p[3]}"${p[4]==="ov"?' opacity=".74"':' stroke="#0b1020" stroke-opacity=".3" stroke-width="1"'}/>`;
+    else if(p[0]==="hb")h+=`<circle data-p="${i}" r="${F?8.8:7.3}" fill="${HR}"/>`;
+    else if(p[0]==="pt")h+=`<circle data-p="${i}" r="4.2" fill="${HR}"/>`;
+    else if(p[0]==="hc")h+=`<path data-p="${i}" fill="${HR}" stroke="none"/>`;
+    else h+=`<circle data-p="${i}" r=".95" fill="#10131f"/>`;
+  });
+  el.innerHTML=h+"</g></g></svg>";
+  const G=P.map(()=>[]);el.querySelectorAll("[data-p]").forEach(e=>G[+e.dataset.p].push(e));
+  const rp=el.querySelector(".rp"),t0=performance.now();
+  if(IO){el._v=true;IO.observe(el)}
+  function f(t){
+    if(!el.isConnected){if(IO)IO.unobserve(el);return}
+    if(el._v===false||document.hidden||t-(f.l||0)<30){requestAnimationFrame(f);return}
+    f.l=t;
+    const u=Math.max(0,t-t0)/ms,i=Math.floor(u)%N;let r=u%1;r=r*r*(3-2*r);
+    const a=poses[i],b=poses[(i+1)%N],q=a.map((v,k)=>v+(b[k]-v)*r),g=k=>[q[k*2],q[k*2+1]];
+    const H=g(0),Sh=g(1),d=H[0]>=Sh[0]?1:-1;
+    P.forEach((p,k)=>{
+      const L=G[k];
+      if(p[0]==="s"){
+        const A=g(p[1]);let B=g(p[2]);const fr=p[5]||1,dx=p[7]||0,dy=p[8]||0;
+        if(fr<1)B=[A[0]+(B[0]-A[0])*fr,A[1]+(B[1]-A[1])*fr];
+        const dd=`M${A[0]+dx} ${A[1]+dy}L${B[0]+dx} ${B[1]+dy}`;
+        L.forEach(e=>e.setAttribute("d",dd));
+      }else if(p[0]==="c"){const A=g(p[1]);L[0].setAttribute("cx",A[0]);L[0].setAttribute("cy",A[1])}
+      else if(p[0]==="hb"){L[0].setAttribute("cx",H[0]-d*1.8);L[0].setAttribute("cy",H[1]-1)}
+      else if(p[0]==="pt"){L[0].setAttribute("cx",H[0]-d*9);L[0].setAttribute("cy",H[1]+4)}
+      else if(p[0]==="hc"){L[0].setAttribute("d",`M${H[0]-6.7} ${H[1]-.8}A6.7 6.7 0 0 1 ${H[0]+6.7} ${H[1]-.8}Q${H[0]+d*1.5} ${H[1]-4.5} ${H[0]-6.7} ${H[1]-.8}Z`)}
+      else{L[0].setAttribute("cx",H[0]+d*3.2);L[0].setAttribute("cy",H[1]+.2)}
+    });
+    if(rp)rp.style.strokeDashoffset=-((t/ms)*110)%60;
+    requestAnimationFrame(f);
+  }
+  requestAnimationFrame(f);
+}
+function mountMedia(el,id){
+  const x=E[id];if(!x)return;
+  const custom=(S.media[id]||"").trim();
+  const badge=`<span class="muscle-pill">${exMus(id)}</span>`;
+  if(custom){
+    el.innerHTML=`${badge}<img src="${custom}" alt="${exName(id)}">`;
+    el.querySelector("img").onerror=()=>drawFigure(el,id,badge);
+    return;
+  }
+  drawFigure(el,id,badge);
+}
+
+function info(id){
+  const x=E[id],p=$("#pl");p.className="info open";p.onclick=e=>{if(e.target===p)closeP()};
+  p.innerHTML=`<div class="card" style="max-width:560px;width:100%"><h2>${exName(id)}</h2><div class="mut">${exMus(id)}</div><div id="fg" class="fig" style="margin:12px 0"></div><p style="font-size:15.5px">${exHint(id)}</p><button class="pri" style="width:100%" onclick="closeP()">OK</button></div>`;
+  mountMedia(document.getElementById("fg"),id);
+}
+function closeP(){stopT();const p=$("#pl");p.className="";p.innerHTML=""}
+
+const BEATS=[
+  {n:"Energy · 128",bpm:128,k:"x...x...x...x...",s:"....x.......x...",b:[48,0,0,48,0,0,51,0,46,0,0,46,0,0,48,0]},
+  {n:"Groove · 112",bpm:112,k:"x....x..x...x...",s:"....x.......x..x",b:[45,0,45,0,0,48,0,0,43,0,43,0,0,46,0,0]},
+  {n:"Drill · 140",bpm:140,k:"x..x..x...x.x...",s:"....x.......x...",b:[36,0,36,39,0,0,36,0,41,0,36,0,39,0,36,0]},
+  {n:"Funk · 118",bpm:118,k:"x..x..x...x..x..",s:"....x.......x...",b:[43,0,46,0,48,0,43,50,41,0,43,0,46,0,48,0]}
+];
+let acCtx=null,OUT=null,bt=null,steps=[],si=0,rem=0,iv=null,paused=false;
+const nf=m=>440*2**((m-69)/12);
+function ac(){if(!acCtx)acCtx=new (window.AudioContext||window.webkitAudioContext)();if(acCtx.state==="suspended")acCtx.resume();return acCtx}
+function note(c,t,f,d,type,v){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(OUT||c.destination);o.start(t);o.stop(t+d+.04)}
+function kick(c,t){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);g.gain.setValueAtTime(.45,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(OUT||c.destination);o.start(t);o.stop(t+.22)}
+function noise(c,t,d,v){const n=c.sampleRate*d|0,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(g);g.connect(OUT||c.destination);s.start(t)}
+function sfx(k){try{const c=ac(),t=c.currentTime;if(k==="go"){note(c,t,880,.12,"square",.1);note(c,t+.14,1320,.22,"square",.1)}else if(k==="tick")note(c,t,1800,.04,"square",.07);else if(k==="tock")note(c,t,1200,.05,"square",.07);else if(k==="end")[76,79,84].forEach((m,i)=>note(c,t+i*.12,nf(m),.5,"triangle",.12))}catch(e){}}
+function beatStart(){if(S.nobeat||bt)return;try{const c=ac(),g=c.createGain();g.gain.value=S.vol??.45;g.connect(c.destination);bt={g,i:0,t:c.currentTime+.08};bt.iv=setInterval(()=>{const B=BEATS[S.beat||0],d=60/B.bpm/4;while(bt.t<c.currentTime+.15){const i=bt.i%16;OUT=g;if(B.k[i]==="x")kick(c,bt.t);if(B.s[i]==="x")noise(c,bt.t,.1,.35);if(B.b[i])note(c,bt.t,nf(B.b[i]),.2,"sawtooth",.14);OUT=null;bt.t+=d;bt.i++}},30)}catch(e){bt=null}}
+function beatStop(){if(bt){clearInterval(bt.iv);try{bt.g.disconnect()}catch(e){}bt=null}}
+function stopT(){beatStop();clearInterval(iv);iv=null}
+
+function play(d,only){
+  stopT();
+  steps=[];const D=S.days[d]||S.days[0];
+  const list=only?[only]:[...D.e];
+  const maxSets=list.reduce((m,id)=>Math.max(m,cf(id).sets||1),1);
+  for(let s=1;s<=maxSets;s++){
+    list.forEach(id=>{
+      const c=cf(id);
+      if(s<=c.sets){
+        steps.push({id,k:"work",sec:c.work,set:s,sets:c.sets});
+        if(c.rest>0)steps.push({id,k:"rest",sec:c.rest,set:s,sets:c.sets});
+      }
+    });
+  }
+  si=0;paused=false;const p=$("#pl");p.className="focus open";p.onclick=null;show();sfx("go");beatStart();iv=setInterval(tickT,1000);
+}
+function show(){
+  const s=steps[si];rem=s.sec;const nx=steps.slice(si+1).find(x=>x.k==="work"),w=s.k==="work",x=E[s.id];
+  $("#pl").innerHTML=`<div class="focus-wrap">
+    <div class="focus-top">
+      <button class="danger" onclick="closeP()">✕</button>
+      <div class="bar" style="flex:1"><i style="width:${(si/steps.length)*100}%"></i></div>
+      <span class="mut" style="font-weight:600">${si+1}/${steps.length} · Set ${s.set}/${s.sets}</span>
+    </div>
+    <div class="focus-body">
+      <div class="card focus-anim">
+        ${w
+          ?`<div id="fg" class="fig"></div><div class="focus-hint"><b>${exName(s.id)}</b> · <span class="mut">${exMus(s.id)}</span><div>${exHint(s.id)}</div></div>`
+          :`<div class="rest-panel"><div class="rest-ico">🧘</div><h3>${T("restPhase")}</h3><div class="mut">${T("next")}: ${nx?exName(nx.id):T("finish")}</div></div>`
+        }
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;text-align:center">
+        <div><h2 style="font-size:23px;color:${w?"var(--ac)":"var(--ok)"}">${w?T("work"):T("restPhase")}</h2><div class="mut" style="font-size:14px">${T("next")}: ${nx?exName(nx.id):T("finish")}</div></div>
+        <div class="ringw"><svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="54"/><circle id="rg" class="rf ${w?"work":"rest"}" cx="60" cy="60" r="54" stroke-dasharray="339.3" stroke-dashoffset="0" transform="rotate(-90 60 60)"/></svg><div id="tm" class="big">${rem}</div></div>
+        <div>
+          <div class="row"><button style="flex:1" onclick="if(si>0){si--;show()}">${T("prev")}</button><button id="pb" class="pri" style="flex:1" onclick="paused=!paused;paused?beatStop():beatStart();this.textContent=paused?T('resume'):T('pause')">${paused?T("resume"):T("pause")}</button><button style="flex:1" onclick="nextS()">${T("next")}</button></div>
+          <div class="row" style="margin-top:10px">
+            <select style="flex:1" onchange="S.beat=+this.value;save();beatStop();beatStart()">${BEATS.map((b,i)=>`<option value="${i}" ${(S.beat||0)===i?"selected":""}>${b.n}</option>`).join("")}</select>
+            <input type="range" min="0" max="1" step=".05" style="width:110px" value="${S.vol??.45}" oninput="S.vol=+this.value;if(bt)bt.g.gain.value=S.vol" onchange="save()">
+            <button onclick="S.nobeat=!S.nobeat;save();S.nobeat?beatStop():beatStart();show()">${S.nobeat?T("beatOff"):T("beatOn")}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  if(w&&document.getElementById("fg"))mountMedia(document.getElementById("fg"),s.id);
+}
+function tickT(){if(paused)return;rem--;const t=$("#tm");if(t)t.textContent=Math.max(rem,0);const g=$("#rg");if(g)g.style.strokeDashoffset=339.3*(1-Math.max(rem,0)/steps[si].sec);if(rem>0&&rem<=5)sfx(rem%2?"tick":"tock");if(rem<=0){if(steps[si].k==="work")sfx("end");nextS()}}
+function nextS(){si++;if(si>=steps.length){stopT();$("#pl").innerHTML=`<div class="card" style="margin:auto;max-width:440px;text-align:center"><h1>🎉</h1><button class="pri" style="width:100%;margin-top:14px" onclick="closeP()">${T("finish")}</button></div>`;sfx("end");return}show()}
+
+render();
+</script>
+</body>
+</html>

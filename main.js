@@ -1,37 +1,46 @@
-const { app, BrowserWindow, ipcMain } = require("electron");
+const { app, BrowserWindow, shell } = require("electron");
 const path = require("path");
-const { initUpdater, manualCheckUpdate } = require("./updater");
-
-let mainWin = null;
 
 function createWindow() {
-  mainWin = new BrowserWindow({
+  const win = new BrowserWindow({
     width: 1280,
-    height: 840,
+    height: 820,
+    minWidth: 960,
+    minHeight: 600,
     icon: path.join(__dirname, "build", "icon.ico"),
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,
-      nodeIntegration: false
+      nodeIntegration: false,
+      sandbox: true
     }
   });
 
-  mainWin.loadFile(path.join(__dirname, "src", "index.html"));
-  initUpdater(mainWin);
-}
+  const indexPath = path.join(__dirname, "src", "index.html");
+  win.loadFile(indexPath).catch((err) => {
+    console.error("Failed to load index.html:", err);
+  });
 
-ipcMain.handle("homefit:check-update", async () => {
-  if (!mainWin) return { ok: false, reason: "no-window" };
-  return manualCheckUpdate(mainWin);
-});
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (url.startsWith("https://") || url.startsWith("http://")) {
+      shell.openExternal(url);
+    }
+    return { action: "deny" };
+  });
+}
 
 app.whenReady().then(() => {
   createWindow();
+
   app.on("activate", () => {
-    if (BrowserWindow.getAllWindows().length === 0) createWindow();
+    if (BrowserWindow.getAllWindows().length === 0) {
+      createWindow();
+    }
   });
 });
 
 app.on("window-all-closed", () => {
-  if (process.platform !== "darwin") app.quit();
+  if (process.platform !== "darwin") {
+    app.quit();
+  }
 });
